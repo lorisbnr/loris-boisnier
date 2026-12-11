@@ -381,7 +381,7 @@ body::after{right:-10vw;bottom:-34vh;width:62vw;height:72vh;border-radius:46vh 0
 
   <div id="zoomer" role="dialog" aria-label="Page du CV agrandie"><div class="zb"><button id="zout" aria-label="Dézoomer">−</button><span id="zpct">100 %</span><button id="zin" aria-label="Zoomer">+</button><button id="zfit">Ajuster</button><span class="sp"></span><button id="zclose">Fermer</button></div><div class="zs" id="zs"></div></div>
   <div id="pv" role="dialog" aria-label="Photo"><div class="pvb"><button id="pvx">Fermer</button><span id="pvc"></span><span style="width:70px"></span></div><div id="pvs"></div><button class="pvn l" id="pvp" aria-label="Photo précédente">‹</button><button class="pvn r" id="pvnx" aria-label="Photo suivante">›</button></div>
-  <div id="att" role="dialog" aria-label="Suivi de la visite"><div class="att-box"><b>Autoriser Loris à mesurer votre visite ?</b><p>Des statistiques anonymes (applications ouvertes, CV consulté) l'aident à améliorer ce site. Aucune publicité.</p><button id="attNo">Refuser</button><button id="attYes">Autoriser</button></div></div>
+  <div id="att" role="dialog" aria-label="Suivi de la visite"><div class="att-box"><b style="text-wrap:balance">Vous m'aidez à améliorer mon&nbsp;site&nbsp;?</b><p>Une mesure anonyme de votre navigation me permet de vous proposer une meilleure expérience.</p><button id="attNo">Demander de ne pas suivre</button><button id="attYes">Autoriser</button></div></div>
   <div id="banner"></div>
   <div class="toast" id="toast"></div>
   <button class="homebar" id="homebar" hidden aria-label="Retour à l'accueil"><i></i></button>
@@ -398,7 +398,8 @@ const CONFIG = {
   ga4: "",                               // lien vers ton certificat GA4 (optionnel)
   linkedin: "https://www.linkedin.com/in/loris-boisnier-a32311258/",
   calendly: "https://calendly.com/loris-boisnier/15min",   // ton lien Calendly (échange de 15 min)
-  gaId: "",                              // identifiant de mesure GA4 (G-XXXXXXX) ; vide = aucun suivi
+  ntfy: "loris-ebf9090b0493",                  // canal ntfy secret pour les notifications (CV, Calendly) ; vide = désactivé
+  gaId: "G-1ZFPG18T9H",                            // identifiant de mesure GA4 (G-XXXXXXX) ; vide = aucun suivi
   email: "loris.boisnier@gmail.com",
   tel: "+33 7 83 63 52 55",
   // Recommandations : colle de VRAIS extraits (lettre de Nathalie, messages LinkedIn…). Ajoute-en autant que tu veux.
@@ -676,22 +677,50 @@ V.contact = () => ({
 });
 
 /* ---------- mesure GA4 (uniquement après consentement) ---------- */
-let gaOn = false;
-const track = (name, params) => { try { if (gaOn && window.gtag) gtag("event", name, params || {}); } catch (e) {} };
+let gaOn = false, gaRefused = false, gaBuf = [], attState = "idle", attT = 0;
+/* notifications ntfy : CV ouvert/téléchargé, clic Calendly (une fois par visite, sans identifiant ni cookie) */
+const PINGS = { cv_preview: "📄 CV consulté (aperçu)", cv_download: "⬇️ CV ouvert en PDF", calendly_click: "📅 Clic sur Calendly" };
+const pinged = new Set();
+const ping = name => {
+  if (!CONFIG.ntfy || !PINGS[name] || pinged.has(name) || !/(^|\.)loris-boisnier\.fr$|github\.io$/.test(location.hostname)) return;
+  pinged.add(name);
+  const q = new URLSearchParams(location.search);
+  const src = [q.get("utm_source"), q.get("utm_content"), q.get("utm_campaign")].filter(Boolean).join(" · ") || "source inconnue";
+  try { fetch("https://ntfy.sh/" + CONFIG.ntfy + "?title=" + encodeURIComponent(PINGS[name]), { method: "POST", body: src, mode: "no-cors", keepalive: true }); } catch (e) {}
+};
+/* GA4 : rien n'est envoyé avant le consentement ; les événements sont gardés en mémoire puis envoyés si le visiteur accepte */
+const track = (name, params) => {
+  try {
+    ping(name);
+    if (!CONFIG.gaId) return;
+    if (gaOn && window.gtag) gtag("event", name, params || {});
+    else if (!gaRefused && gaBuf.length < 80) gaBuf.push([name, params || {}]);
+  } catch (e) {}
+};
 const gaStart = () => {
   if (!CONFIG.gaId || gaOn) return; gaOn = true;
   window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
   gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
   gtag("js", new Date()); gtag("config", CONFIG.gaId);
+  gaBuf.forEach(([n, p]) => gtag("event", n, p)); gaBuf = [];
   const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CONFIG.gaId); document.head.append(sc);
 };
 const gaChoice = v => { try { localStorage.setItem("loris-ga", v); } catch (e) {} };
+/* la demande arrive au premier retour à l'accueil après une app, ou au bout de 22 s sur l'accueil */
+const attShow = () => {
+  if (attState !== "armed") return;
+  if (cur) { attState = "onhome"; return; }
+  attState = "shown"; clearTimeout(attT); $("#att").classList.add("on");
+};
 const gaAsk = () => {
   if (!CONFIG.gaId) return; let v = null; try { v = localStorage.getItem("loris-ga"); } catch (e) {}
-  if (v === "yes") { gaStart(); track("unlock"); } else if (v !== "no") setTimeout(() => $("#att").classList.add("on"), 1200);
+  if (v === "yes") { gaStart(); track("unlock"); return; }
+  if (v === "no") { gaRefused = true; return; }
+  track("unlock"); attState = "armed"; attT = setTimeout(attShow, 22000);
 };
-$("#attYes").addEventListener("click", () => { $("#att").classList.remove("on"); gaChoice("yes"); gaStart(); track("unlock"); });
-$("#attNo").addEventListener("click", () => { $("#att").classList.remove("on"); gaChoice("no"); });
+const attHome = () => { if (attState === "armed" || attState === "onhome") { attState = "armed"; setTimeout(attShow, 700); } };
+$("#attYes").addEventListener("click", () => { $("#att").classList.remove("on"); attState = "done"; gaChoice("yes"); gaStart(); });
+$("#attNo").addEventListener("click", () => { $("#att").classList.remove("on"); attState = "done"; gaChoice("no"); gaRefused = true; gaBuf = []; });
 document.addEventListener("click", e => {
   const a = e.target.closest("a[href]"); if (!a) return; const h = a.getAttribute("href");
   if (h === CONFIG.calendly) track("calendly_click", { from: a.id || a.className || "lien" });
@@ -792,7 +821,7 @@ const webLoad = () => {
 };
 let lastY = 0;
 body.addEventListener("scroll", () => { if (cur !== "safari") return; const y = body.scrollTop; $("#sbar").classList.toggle("mini", y > lastY && y > 40); lastY = y; });
-const goHome = () => { setGlow(GLOW.home); if (cur) { closed++; lastHome = Date.now(); } app.className = ""; home.classList.remove("behind"); cur = null; statusDark(false); };
+const goHome = () => { setGlow(GLOW.home); if (cur) { closed++; lastHome = Date.now(); attHome(); } app.className = ""; home.classList.remove("behind"); cur = null; statusDark(false); };
 
 /* ---------- toast & banner ---------- */
 let tt;
@@ -820,6 +849,7 @@ const banner = n => {
   b.classList.add("show"); clearTimeout(bt); bt = setTimeout(hideBanner, 6000);
 };
 const pump = () => {
+  if (attState === "shown" && $("#att").classList.contains("on")) return;
   if (!unlocked || cur || Date.now() - lastBanner < 7000 || Date.now() - lastHome < 700) return;
   const s = (Date.now() - t0) / 1000;
   const n = NOTIFS.find(n => !done.has(n.id) && !seen.has(n.skip || n.a) && n.when(s));
