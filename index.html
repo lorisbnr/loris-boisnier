@@ -389,6 +389,12 @@ body.focus .fcta .btn:hover{transform:translateY(-1px)}body.focus .fme:hover{tra
 #zoomer.zfull .zs{padding:6px 24px 28px;cursor:auto}#zoomer.zfull .zs img{cursor:zoom-in;border-radius:4px}#zoomer.zfull .zs.big img{cursor:grab}#zoomer.zfull .zs.drag img{cursor:grabbing}
 @keyframes zfade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#zoomer.zfull{animation:none}}
+
+/* barres de défilement : invisibles dans le téléphone, comme sur iOS (on fait défiler à la molette, au trackpad ou au doigt) */
+.screen,.screen *{scrollbar-width:none}
+.screen::-webkit-scrollbar,.screen *::-webkit-scrollbar{display:none}
+/* CV agrandi sur ordinateur : barre fine et discrète quand on a zoomé */
+#zoomer.zfull .zs{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
 </style>
 </head>
 <body>
