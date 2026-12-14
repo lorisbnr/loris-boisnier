@@ -379,6 +379,16 @@ body.focus .fcta .btn:hover{transform:translateY(-1px)}body.focus .fme:hover{tra
 
 /* contraste AA des boutons de la page (le téléphone garde le bleu système iOS) */
 .side .cta .btn.pri,.fcta .btn.pri{background:#0071e3}.side .cta .btn.pri:hover,.fcta .btn.pri:hover{background:#0077ed}
+
+/* CV agrandi sur ordinateur et tablette : la visionneuse couvre toute la fenêtre, pas seulement le téléphone */
+#zoomer .zb #zdl{display:none}
+#zoomer.zfull{position:fixed;inset:0;z-index:100;background:rgba(12,14,24,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:zfade .25s ease}
+#zoomer.zfull .zb{padding:16px 22px 10px;gap:10px}
+#zoomer.zfull .zb #zdl{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:20px;background:#fff;color:#111;font-weight:600;font-size:15px;text-decoration:none}
+#zoomer.zfull .zb #zdl:hover{background:#e8e8ed}
+#zoomer.zfull .zs{padding:6px 24px 28px;cursor:auto}#zoomer.zfull .zs img{cursor:zoom-in;border-radius:4px}#zoomer.zfull .zs.big img{cursor:grab}#zoomer.zfull .zs.drag img{cursor:grabbing}
+@keyframes zfade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#zoomer.zfull{animation:none}}
 </style>
 </head>
 <body>
@@ -451,7 +461,7 @@ body.focus .fcta .btn:hover{transform:translateY(-1px)}body.focus .fme:hover{tra
     <button class="sb-i" id="sbReload" aria-label="Recharger la page"><svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 11-1.8-4.3M16 3v3.5h-3.5"/></svg></button></div>
   </section>
 
-  <div id="zoomer" role="dialog" aria-label="Page du CV agrandie"><div class="zb"><button id="zout" aria-label="Dézoomer">−</button><span id="zpct">100 %</span><button id="zin" aria-label="Zoomer">+</button><button id="zfit">Ajuster</button><span class="sp"></span><button id="zclose">Fermer</button></div><div class="zs" id="zs"></div></div>
+  <div id="zoomer" role="dialog" aria-label="Page du CV agrandie"><div class="zb"><button id="zout" aria-label="Dézoomer">−</button><span id="zpct">100 %</span><button id="zin" aria-label="Zoomer">+</button><button id="zfit">Ajuster</button><span class="sp"></span><a id="zdl" target="_blank" rel="noopener" download>Télécharger le PDF</a><button id="zclose">Fermer</button></div><div class="zs" id="zs"></div></div>
   <div id="pv" role="dialog" aria-label="Photo"><div class="pvb"><button id="pvx">Fermer</button><span id="pvc"></span><span style="width:70px"></span></div><div id="pvs"></div><button class="pvn l" id="pvp" aria-label="Photo précédente">‹</button><button class="pvn r" id="pvnx" aria-label="Photo suivante">›</button></div>
   <div id="att" role="dialog" aria-label="Suivi de la visite"><div class="att-box"><b style="text-wrap:balance">Vous m'aidez à améliorer mon&nbsp;site&nbsp;?</b><p>Une mesure anonyme de votre navigation me permet de vous proposer une meilleure expérience.</p><button id="attNo">Demander de ne pas suivre</button><button id="attYes">Autoriser</button></div></div>
   <div id="banner"></div>
@@ -498,7 +508,7 @@ const screen = $("#screen"), lock = $("#lock"), home = $("#home"), app = $("#app
 const telHref = "tel:" + CONFIG.tel.replace(/\s/g, "");
 const mail = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("J'ai trouvé ton téléphone — parlons d'un poste");
 
-["#sideCv", "#lockCv", "#fCv"].forEach(s => $(s).href = CONFIG.cv);
+["#sideCv", "#lockCv", "#fCv", "#zdl"].forEach(s => $(s).href = CONFIG.cv);
 $("#sideCal").href = CONFIG.calendly; $("#fCal").href = CONFIG.calendly;
 
 /* sizing */
@@ -884,10 +894,22 @@ const setZoom = (lv, cx, cy) => {
   zs.scrollLeft += nr.left + fx * nr.width - cx; zs.scrollTop += nr.top + fy * nr.height - cy;
 };
 const zoomBy = (f, cx, cy) => setZoom(zLevel * f, cx, cy);
+const zm = $("#zoomer"), zHome = zm.parentElement;
 const openZoom = i => {
+  /* sur ordinateur et tablette, la page s'affiche en grand sur toute la fenêtre ; sur mobile, dans le téléphone */
+  const big = innerWidth > 600; zm.classList.toggle("zfull", big); (big ? document.body : zHome).append(zm);
   zs.innerHTML = `<img src="${cvPages[i]}" alt="CV, page ${i + 1}" draggable="false">`; zImg = zs.firstChild; zLevel = 1;
-  $("#zoomer").classList.add("on"); setGlow(GLOW.cv); zImg.complete ? zFit() : zImg.onload = zFit; zs.scrollTo(0, 0);
+  zm.classList.add("on"); setGlow(GLOW.cv); zImg.complete ? zFit() : zImg.onload = zFit; zs.scrollTo(0, 0);
+  if (big) $("#zclose").focus({ preventScroll: true });
 };
+const zClose = () => { zm.classList.remove("on"); setGlow(GLOW.files); };
+zm.addEventListener("click", e => {
+  const t = e.target;
+  if (t.closest("#zin")) zoomBy(1.5); else if (t.closest("#zout")) zoomBy(1 / 1.5); else if (t.closest("#zfit")) setZoom(1); else if (t.closest("#zclose")) zClose();
+  else if (t === zs && zm.classList.contains("zfull") && zLevel <= 1.01) zClose(); /* clic sur le fond : fermer */
+  else return;
+  e.stopPropagation();
+});
 new ResizeObserver(() => { if ($("#zoomer").classList.contains("on")) zFit(); }).observe(zs);
 /* double clic / double tap : zoom x2,5 ou retour à l'ajustement */
 zs.addEventListener("dblclick", e => { zLevel > 1.01 ? setZoom(1) : setZoom(2.5, e.clientX, e.clientY); });
@@ -1000,8 +1022,6 @@ screen.addEventListener("click", e => {
   const b = t.closest("[data-back]"); if (b) return b.dataset.back === "home" ? goHome() : open(b.dataset.back);
   const th = t.closest("[data-thread]"); if (th) return open("thread", th.dataset.thread);
   const pgi = t.closest("[data-page]"); if (pgi) { track("cv_zoom"); openZoom(+pgi.dataset.page); return; }
-  if (t.closest("#zin")) return zoomBy(1.5); if (t.closest("#zout")) return zoomBy(1 / 1.5); if (t.closest("#zfit")) return setZoom(1);
-  if (t.closest("#zclose")) { $("#zoomer").classList.remove("on"); setGlow(GLOW.files); return; }
   const pvb = t.closest("[data-pv]"); if (pvb) { const [k, i] = pvb.dataset.pv.split(":"); return openPv(k, +i); }
   if (t.closest("#pvx")) { $("#pv").classList.remove("on"); setGlow(GLOW.photos); return; } if (t.closest("#pvp")) return pvGo(-1); if (t.closest("#pvnx")) return pvGo(1);
   if (t.closest("#sbHome")) return goHome();
@@ -1017,7 +1037,7 @@ screen.addEventListener("click", e => {
 });
 addEventListener("keydown", e => {
   if ($("#pv").classList.contains("on")) { if (e.key === "ArrowRight") return pvGo(1); if (e.key === "ArrowLeft") return pvGo(-1); if (e.key === "Escape") { setGlow(GLOW.photos); return $("#pv").classList.remove("on"); } }
-  if (e.key === "Escape") { if ($("#zoomer").classList.contains("on")) return $("#zoomer").classList.remove("on"); goHome(); }
+  if (e.key === "Escape") { if (zm.classList.contains("on")) return zClose(); goHome(); }
   if ((e.key === "Enter" || e.key === " " || e.key === "ArrowUp") && !unlocked) { e.preventDefault(); unlock(); }
 });
 }
