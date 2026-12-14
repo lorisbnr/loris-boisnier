@@ -70,6 +70,9 @@ body.focus .fbar>*{pointer-events:auto}
 .fback{width:0;height:16px;flex:none;margin-right:-11px;opacity:0;transform:translateX(6px);transition:width .35s cubic-bezier(.22,1,.36,1),margin .35s cubic-bezier(.22,1,.36,1),opacity .25s,transform .35s cubic-bezier(.22,1,.36,1)}
 .fme:hover .fback,.fme:focus-visible .fback{width:16px;margin:0 -3px 0 6px;opacity:.75;transform:none}
 .fcta{display:flex;gap:10px}
+.fic{width:0;height:16px;flex:none;margin-right:-8px;opacity:0;transform:translateY(-3px) scale(.6);transition:width .35s cubic-bezier(.22,1,.36,1),margin .35s cubic-bezier(.22,1,.36,1),opacity .25s,transform .35s cubic-bezier(.22,1,.36,1)}
+.fcta .btn:hover .fic,.fcta .btn:focus-visible .fic{width:16px;margin-right:0;opacity:1;transform:none}
+.fcta .btn{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s}.fcta .btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px -12px rgba(40,55,100,.45)}.fcta .btn.alt:hover{background:rgba(255,255,255,.8)}
 .fcta .btn{min-height:44px;padding:0 18px;font-size:15px;border-radius:999px;box-shadow:0 8px 24px -14px rgba(40,55,100,.35)}
 @media(max-width:1180px){.fcta{flex-direction:column;align-items:flex-end}}
 @media(max-width:900px){.fbar{display:none}}
@@ -351,7 +354,7 @@ body.focus .fbar>*{pointer-events:auto}
 
 <div class="fbar" id="fbar" aria-hidden="true">
  <button class="fme" id="fMe" type="button" title="Revenir à la présentation"><svg class="fback" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><img id="fMeImg" alt=""><span><b>Loris Boisnier</b><small>Marketing digital &amp; communication</small></span></button>
- <div class="fcta"><a class="btn pri" id="fCal" target="_blank" rel="noopener">Réserver un échange de 15 min</a><a class="btn alt" id="fCv" target="_blank" rel="noopener">Mon CV en PDF</a></div>
+ <div class="fcta"><a class="btn pri" id="fCal" target="_blank" rel="noopener"><svg class="fic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.2 6.6h11.6M5.4 1.8v2.6M10.6 1.8v2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Réserver un échange de 15 min</a><a class="btn alt" id="fCv" target="_blank" rel="noopener"><svg class="fic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2v8M4.6 7.2 8 10.6l3.4-3.4M3 13.6h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Mon CV en PDF</a></div>
 </div>
 <main class="stage">
  <aside class="side">
