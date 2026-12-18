@@ -5,9 +5,9 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Loris Boisnier · Marketing digital &amp; communication</title>
-<link rel="icon" href="favicon.ico?v=202612190038" sizes="48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=202612190038">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=202612190038">
+<link rel="icon" href="favicon.ico?v=202612190045" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=202612190045">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=202612190045">
 <meta name="description" content="Loris Boisnier, marketing digital et communication à Lyon : SEO, refonte de site, Google Analytics 4 et Google Ads. Disponible immédiatement. Parcours, CV et contact.">
 <!-- Aperçu du lien (LinkedIn, e-mail…) -->
 <link rel="canonical" href="https://www.loris-boisnier.fr/">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Loris Boisnier · Marketing digital &amp; communication">
 <meta property="og:description" content="Déverrouillez mon téléphone, il en dit plus qu'un CV.">
-<meta property="og:image" content="https://www.loris-boisnier.fr/apercu-lien.jpg?v=202612190038">
+<meta property="og:image" content="https://www.loris-boisnier.fr/apercu-lien.jpg?v=202612190045">
 <meta property="og:image:alt" content="Loris Boisnier, marketing digital et communication : vous avez trouvé mon téléphone.">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -450,6 +450,7 @@ body.focus .brand{opacity:0;filter:blur(8px);transform:translateY(-10px);transit
 @keyframes inUp{from{opacity:0;translate:0 14px}}
 @keyframes inPhone{from{opacity:0;translate:0 36px}}
 @keyframes inFade{from{opacity:0}}
+.side.moving,.side.moving *{white-space:nowrap}
 .side :focus-visible,.fbar :focus-visible{outline-color:var(--ultra)}
 /* plus de halo coloré autour du téléphone : le relief vient de son ombre portée */
 .glow{display:none!important}
@@ -501,7 +502,7 @@ body.focus .bgsym{opacity:1;transform:none;transition:opacity 1.2s ease .3s,tran
 <div class="brand" aria-hidden="true"><svg viewBox="0 0 99.28 100"><use href="#lb-sym"/></svg><span><b>loris</b>boisnier</span></div>
 <main class="stage">
  <aside class="side">
-  <div class="idn"><img id="sideMe" class="me" alt="Loris Boisnier" width="132" height="132" src="img/loris.webp?v=202612190038" fetchpriority="high"><div class="idt"><h1><span><i>Loris</i></span> <span><i>Boisnier</i></span></h1><p class="role">Marketing digital &amp; communication</p><p class="avl">Disponible immédiatement</p></div></div>
+  <div class="idn"><img id="sideMe" class="me" alt="Loris Boisnier" width="132" height="132" src="img/loris.webp?v=202612190045" fetchpriority="high"><div class="idt"><h1><span><i>Loris</i></span> <span><i>Boisnier</i></span></h1><p class="role">Marketing digital &amp; communication</p><p class="avl">Disponible immédiatement</p></div></div>
   <p class="hook">Vous avez trouvé mon téléphone.<br>Déverrouillez-le, il en dit plus qu'un CV.</p>
   <div class="cta">
    <a class="btn pri" id="sideCal" target="_blank" rel="noopener"><svg class="fic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.2 6.6h11.6M5.4 1.8v2.6M10.6 1.8v2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Réserver un échange de 15 min</a>
@@ -616,12 +617,18 @@ const fit = () => {
   r.setProperty("--ay", ((bt + bh / 2 - st) / sf - (.3515 * H + hh / 2)).toFixed(2) + "px");
 };
 const side = document.querySelector(".side");
+/* la colonne de texte se replie et se déplie en largeur : on mémorise sa vraie largeur avant le mode focus
+   (l'ancienne mesure au retour se faisait sur le texte replié, d'où un à-coup), et le texte ne se recompose pas pendant le mouvement */
+let sideW = 0, sideT;
 const setFocus = on => {
   if (on === focusOn) return;
   if (innerWidth <= 900) { focusOn = on; return; }
+  if (on) sideW = side.offsetWidth;
   side.style.width = side.offsetWidth + "px"; void side.offsetWidth;
+  side.classList.add("moving"); clearTimeout(sideT);
   focusOn = on; document.body.classList.toggle("focus", on); $("#fbar").inert = !on; fit();
-  if (!on) { side.style.width = side.scrollWidth + "px"; setTimeout(() => { if (!focusOn) side.style.width = ""; }, 850); }
+  if (!on) side.style.width = (sideW || side.scrollWidth) + "px";
+  sideT = setTimeout(() => { side.classList.remove("moving"); if (!focusOn) side.style.width = ""; }, 1100);
 };
 fit(); addEventListener("resize", fit);
 $("#fMe").addEventListener("click", () => { setFocus(false); track("focus_exit"); });
@@ -648,7 +655,7 @@ const APPS = {
 const RECOS = CONFIG.recos.filter(r => r.extrait && r.extrait.length).map(r => ({ ...r, extrait: [].concat(r.extrait) }));
 const readT = new Set();
 const badges = {}; /* vides au départ : chaque bannière ajoute 1 au badge de son app */
-const ICONS = {wallet:"img/icons/wallet.webp?v=202612190038",notes:"img/icons/notes.webp?v=202612190038",messages:"img/icons/messages.webp?v=202612190038",safari:"img/icons/safari.webp?v=202612190038",photos:"img/icons/photos.webp?v=202612190038",files:"img/icons/files.webp?v=202612190038",contact:"img/icons/contact.webp?v=202612190038"};
+const ICONS = {wallet:"img/icons/wallet.webp?v=202612190045",notes:"img/icons/notes.webp?v=202612190045",messages:"img/icons/messages.webp?v=202612190045",safari:"img/icons/safari.webp?v=202612190045",photos:"img/icons/photos.webp?v=202612190045",files:"img/icons/files.webp?v=202612190045",contact:"img/icons/contact.webp?v=202612190045"};
 const glyph = k => ICONS[k] ? `<img class="ai" src="${ICONS[k]}" alt="">` : `<svg class="ai"><use href="#${APPS[k].i}"/></svg>`;
 const icon = k => `<button class="app" data-open="${k}" aria-label="${APPS[k].n}">${glyph(k)}<span>${APPS[k].n}</span>${badges[k] ? `<b class="badge">${badges[k]}</b>` : ""}</button>`;
 const drawHome = () => {
@@ -748,7 +755,7 @@ V.thread = id => {
   };
 };
 
-const SHOTS = {fr_d:"img/sites/fr_d.webp?v=202612190038",fr_m:"img/sites/fr_m.webp?v=202612190038",en_d:"img/sites/en_d.webp?v=202612190038",en_m:"img/sites/en_m.webp?v=202612190038"};
+const SHOTS = {fr_d:"img/sites/fr_d.webp?v=202612190045",fr_m:"img/sites/fr_m.webp?v=202612190045",en_d:"img/sites/en_d.webp?v=202612190045",en_m:"img/sites/en_m.webp?v=202612190045"};
 const SITES = [
   { id: "fr", url: "https://reverto.fr", host: "reverto.fr", titre: "Reverto · Les émotions au service de la prévention",
     k: "Stage · janv.–avr. 2024", role: "Assistant marketing digital", t: "Refonte de reverto.fr",
@@ -786,11 +793,11 @@ V.site = id => { const f = SITES.find(x => x.id === id); return {
   <div class="chips2">${f.x.map(c => `<span>${c}</span>`).join("")}</div>
   <a class="btn pri go" href="${f.url}" target="_blank" rel="noopener">Voir le site en ligne</a></article>`
 }; };
-const ME = "img/loris.webp?v=202612190038"; $("#sideMe").src = ME; 
+const ME = "img/loris.webp?v=202612190045"; $("#sideMe").src = ME; 
 const PHC = {"buddha": "#5d90a1", "peak": "#457cb9", "malaysia": "#629dd9", "shibuya": "#9e6960", "seoul": "#5075ae", "fuji": "#5055ae", "marathon": "#976599"};
 const GLOW = { lock: "#2433FF", home: "#2433FF", messages: "#79d495", thread: "#79d495", safari: "#5b5ee0", photos: "#e3a065", wallet: "#f0a040", files: "#6aa6ff", contact: "#a4aec4", cv: "#e6eaf4" };
 const setGlow = c => { const g = document.getElementById("glow"); if (g && c) g.style.backgroundColor = c; };
-const PH = {buddha:"img/photos/buddha.webp?v=202612190038",peak:"img/photos/peak.webp?v=202612190038",malaysia:"img/photos/malaysia.webp?v=202612190038",shibuya:"img/photos/shibuya.webp?v=202612190038",seoul:"img/photos/seoul.webp?v=202612190038",fuji:"img/photos/fuji.webp?v=202612190038",marathon:"img/photos/marathon.webp?v=202612190038"}; const PHT = {buddha:"img/photos/vignettes/buddha.webp?v=202612190038",fuji:"img/photos/vignettes/fuji.webp?v=202612190038",malaysia:"img/photos/vignettes/malaysia.webp?v=202612190038",marathon:"img/photos/vignettes/marathon.webp?v=202612190038",peak:"img/photos/vignettes/peak.webp?v=202612190038",seoul:"img/photos/vignettes/seoul.webp?v=202612190038",shibuya:"img/photos/vignettes/shibuya.webp?v=202612190038"};
+const PH = {buddha:"img/photos/buddha.webp?v=202612190045",peak:"img/photos/peak.webp?v=202612190045",malaysia:"img/photos/malaysia.webp?v=202612190045",shibuya:"img/photos/shibuya.webp?v=202612190045",seoul:"img/photos/seoul.webp?v=202612190045",fuji:"img/photos/fuji.webp?v=202612190045",marathon:"img/photos/marathon.webp?v=202612190045"}; const PHT = {buddha:"img/photos/vignettes/buddha.webp?v=202612190045",fuji:"img/photos/vignettes/fuji.webp?v=202612190045",malaysia:"img/photos/vignettes/malaysia.webp?v=202612190045",marathon:"img/photos/vignettes/marathon.webp?v=202612190045",peak:"img/photos/vignettes/peak.webp?v=202612190045",seoul:"img/photos/vignettes/seoul.webp?v=202612190045",shibuya:"img/photos/vignettes/shibuya.webp?v=202612190045"};
 const SOUV = [
   { p: "marathon", lieu: "Marathon de Lyon", date: "Octobre 2026", txt: "42,195 km, et la médaille au bout. Course et musculation toute l'année, le marathon en point d'orgue." }
 ];
