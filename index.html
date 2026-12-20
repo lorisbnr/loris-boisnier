@@ -5,9 +5,9 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Loris Boisnier · Marketing digital &amp; communication</title>
-<link rel="icon" href="favicon.ico?v=202612202109" sizes="48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=202612202109">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=202612202109">
+<link rel="icon" href="favicon.ico?v=202612202153" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=202612202153">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=202612202153">
 <meta name="description" content="Loris Boisnier, marketing digital et communication à Lyon : SEO, refonte de site, Google Analytics 4 et Google Ads. Disponible immédiatement. Parcours, CV et contact.">
 <!-- Aperçu du lien (LinkedIn, e-mail…) -->
 <link rel="canonical" href="https://www.loris-boisnier.fr/">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Loris Boisnier · Marketing digital &amp; communication">
 <meta property="og:description" content="Déverrouillez mon téléphone, il en dit plus qu'un CV.">
-<meta property="og:image" content="https://www.loris-boisnier.fr/apercu-lien.jpg?v=202612202109">
+<meta property="og:image" content="https://www.loris-boisnier.fr/apercu-lien.jpg?v=202612202153">
 <meta property="og:image:alt" content="Loris Boisnier, marketing digital et communication : vous avez trouvé mon téléphone.">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -504,7 +504,7 @@ body.focus .bgsym{opacity:1;transform:none;transition:opacity 1.2s ease .3s,tran
 <div class="brand" aria-hidden="true"><svg viewBox="0 0 99.28 100"><use href="#lb-sym"/></svg><span><b>loris</b>boisnier</span></div>
 <main class="stage">
  <aside class="side">
-  <div class="idn"><img id="sideMe" class="me" alt="Loris Boisnier" width="132" height="132" src="img/loris.webp?v=202612202109" fetchpriority="high"><div class="idt"><h1><span><i>Loris</i></span> <span><i>Boisnier</i></span></h1><p class="role">Marketing digital &amp; communication</p><p class="avl">Disponible immédiatement</p></div></div>
+  <div class="idn"><img id="sideMe" class="me" alt="Loris Boisnier" width="132" height="132" src="img/loris.webp?v=202612202153" fetchpriority="high"><div class="idt"><h1><span><i>Loris</i></span> <span><i>Boisnier</i></span></h1><p class="role">Marketing digital &amp; communication</p><p class="avl">Disponible immédiatement</p></div></div>
   <p class="hook">Vous avez trouvé mon téléphone.<br>Déverrouillez-le, il en dit plus qu'un CV.</p>
   <div class="cta">
    <a class="btn pri" id="sideCal" target="_blank" rel="noopener"><svg class="fic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.2 6.6h11.6M5.4 1.8v2.6M10.6 1.8v2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Réserver un échange de 15 min</a>
@@ -633,8 +633,20 @@ const setFocus = on => {
   sideT = setTimeout(() => { side.classList.remove("moving"); if (!focusOn) side.style.width = ""; }, 1100);
 };
 fit(); addEventListener("resize", fit);
-$("#fMe").addEventListener("click", () => { setFocus(false); track("focus_exit"); });
-screen.addEventListener("pointerdown", () => { if (unlocked && !focusOn) setFocus(true); });
+/* bouton Retour du navigateur : historique interne, l'adresse ne change jamais (un lien partagé mène toujours à la landing).
+   Retour ferme l'app, puis sort du mode focus vers la landing, puis quitte le site */
+const hState = () => (history.state && history.state.lb) || null;
+const hPush = lb => { try { history.pushState({ lb, d: ((history.state && history.state.d) || 0) + 1 }, ""); } catch (e) {} };
+const homeUI = () => hState() === "app" ? history.back() : goHome();
+addEventListener("popstate", () => {
+  const s = hState();
+  $("#pv").classList.remove("on"); if (typeof zm !== "undefined" && zm.classList.contains("on")) zClose();
+  if (cur && s !== "app") goHome(s === null);
+  if (s === null && focusOn && innerWidth > 900) { setFocus(false); vpage(LANDING_URL, document.title); }
+  else if (s === "home" && unlocked && !focusOn && innerWidth > 900) { setFocus(true); vpage("/iphone", "Écran d'accueil"); }
+});
+$("#fMe").addEventListener("click", () => { const d = (history.state && history.state.d) || 0; track("focus_exit"); if (d) history.go(-d); else setFocus(false); });
+screen.addEventListener("pointerdown", () => { if (unlocked && !focusOn) { setFocus(true); if (innerWidth > 900 && !hState()) hPush("home"); vpage("/iphone", "Écran d'accueil"); } });
 
 /* clock */
 const tick = () => {
@@ -657,7 +669,7 @@ const APPS = {
 const RECOS = CONFIG.recos.filter(r => r.extrait && r.extrait.length).map(r => ({ ...r, extrait: [].concat(r.extrait) }));
 const readT = new Set();
 const badges = {}; /* vides au départ : chaque bannière ajoute 1 au badge de son app */
-const ICONS = {wallet:"img/icons/wallet.webp?v=202612202109",notes:"img/icons/notes.webp?v=202612202109",messages:"img/icons/messages.webp?v=202612202109",safari:"img/icons/safari.webp?v=202612202109",photos:"img/icons/photos.webp?v=202612202109",files:"img/icons/files.webp?v=202612202109",contact:"img/icons/contact.webp?v=202612202109"};
+const ICONS = {wallet:"img/icons/wallet.webp?v=202612202153",notes:"img/icons/notes.webp?v=202612202153",messages:"img/icons/messages.webp?v=202612202153",safari:"img/icons/safari.webp?v=202612202153",photos:"img/icons/photos.webp?v=202612202153",files:"img/icons/files.webp?v=202612202153",contact:"img/icons/contact.webp?v=202612202153"};
 const glyph = k => ICONS[k] ? `<img class="ai" src="${ICONS[k]}" alt="">` : `<svg class="ai"><use href="#${APPS[k].i}"/></svg>`;
 const icon = k => `<button class="app" data-open="${k}" aria-label="${APPS[k].n}">${glyph(k)}<span>${APPS[k].n}</span>${badges[k] ? `<b class="badge">${badges[k]}</b>` : ""}</button>`;
 const drawHome = () => {
@@ -757,7 +769,7 @@ V.thread = id => {
   };
 };
 
-const SHOTS = {fr_d:"img/sites/fr_d.webp?v=202612202109",fr_m:"img/sites/fr_m.webp?v=202612202109",en_d:"img/sites/en_d.webp?v=202612202109",en_m:"img/sites/en_m.webp?v=202612202109"};
+const SHOTS = {fr_d:"img/sites/fr_d.webp?v=202612202153",fr_m:"img/sites/fr_m.webp?v=202612202153",en_d:"img/sites/en_d.webp?v=202612202153",en_m:"img/sites/en_m.webp?v=202612202153"};
 const SITES = [
   { id: "fr", url: "https://reverto.fr", host: "reverto.fr", titre: "Reverto · Les émotions au service de la prévention",
     k: "Stage · janv.–avr. 2024", role: "Assistant marketing digital", t: "Refonte de reverto.fr",
@@ -795,11 +807,11 @@ V.site = id => { const f = SITES.find(x => x.id === id); return {
   <div class="chips2">${f.x.map(c => `<span>${c}</span>`).join("")}</div>
   <a class="btn pri go" href="${f.url}" target="_blank" rel="noopener">Voir le site en ligne</a></article>`
 }; };
-const ME = "img/loris.webp?v=202612202109"; $("#sideMe").src = ME; 
+const ME = "img/loris.webp?v=202612202153"; $("#sideMe").src = ME; 
 const PHC = {"buddha": "#5d90a1", "peak": "#457cb9", "malaysia": "#629dd9", "shibuya": "#9e6960", "seoul": "#5075ae", "fuji": "#5055ae", "marathon": "#976599"};
 const GLOW = { lock: "#2433FF", home: "#2433FF", messages: "#79d495", thread: "#79d495", safari: "#5b5ee0", photos: "#e3a065", wallet: "#f0a040", files: "#6aa6ff", contact: "#a4aec4", cv: "#e6eaf4" };
 const setGlow = c => { const g = document.getElementById("glow"); if (g && c) g.style.backgroundColor = c; };
-const PH = {buddha:"img/photos/buddha.webp?v=202612202109",peak:"img/photos/peak.webp?v=202612202109",malaysia:"img/photos/malaysia.webp?v=202612202109",shibuya:"img/photos/shibuya.webp?v=202612202109",seoul:"img/photos/seoul.webp?v=202612202109",fuji:"img/photos/fuji.webp?v=202612202109",marathon:"img/photos/marathon.webp?v=202612202109"}; const PHT = {buddha:"img/photos/vignettes/buddha.webp?v=202612202109",fuji:"img/photos/vignettes/fuji.webp?v=202612202109",malaysia:"img/photos/vignettes/malaysia.webp?v=202612202109",marathon:"img/photos/vignettes/marathon.webp?v=202612202109",peak:"img/photos/vignettes/peak.webp?v=202612202109",seoul:"img/photos/vignettes/seoul.webp?v=202612202109",shibuya:"img/photos/vignettes/shibuya.webp?v=202612202109"};
+const PH = {buddha:"img/photos/buddha.webp?v=202612202153",peak:"img/photos/peak.webp?v=202612202153",malaysia:"img/photos/malaysia.webp?v=202612202153",shibuya:"img/photos/shibuya.webp?v=202612202153",seoul:"img/photos/seoul.webp?v=202612202153",fuji:"img/photos/fuji.webp?v=202612202153",marathon:"img/photos/marathon.webp?v=202612202153"}; const PHT = {buddha:"img/photos/vignettes/buddha.webp?v=202612202153",fuji:"img/photos/vignettes/fuji.webp?v=202612202153",malaysia:"img/photos/vignettes/malaysia.webp?v=202612202153",marathon:"img/photos/vignettes/marathon.webp?v=202612202153",peak:"img/photos/vignettes/peak.webp?v=202612202153",seoul:"img/photos/vignettes/seoul.webp?v=202612202153",shibuya:"img/photos/vignettes/shibuya.webp?v=202612202153"};
 const SOUV = [
   { p: "marathon", lieu: "Marathon de Lyon", date: "Octobre 2026", txt: "42,195 km, et la médaille au bout. Course et musculation toute l'année, le marathon en point d'orgue." }
 ];
@@ -890,6 +902,17 @@ V.contact = () => ({
 
 /* ---------- mesure GA4 (uniquement après consentement) ---------- */
 let gaOn = false, gaRefused = false, gaBuf = [], attState = "idle", attT = 0;
+/* adresse d'arrivée gardée en mémoire (GA4, ntfy), puis retirée de la barre d'adresse : un lien partagé
+   par un visiteur ne transmet pas la source d'origine (utm_…, gclid…) */
+const LANDING_URL = location.href, LANDING_Q = new URLSearchParams(location.search);
+{ const u = new URL(location.href); let ch = false;
+  [...new Set(u.searchParams.keys())].forEach(k => { if (/^utm_|^(gclid|fbclid|msclkid|li_fat_id)$/.test(k)) { u.searchParams.delete(k); ch = true; } });
+  if (ch) try { history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {} }
+/* pages virtuelles pour GA4 (/iphone, /safari…) : jamais dans la barre d'adresse, jointes à chaque événement */
+let pageLoc = LANDING_URL, pageTitle = document.title;
+const vpage = (path, title) => { pageLoc = /^https?:/.test(path) ? path : location.origin + path; pageTitle = title; track("page_view"); };
+const VPATH = { notes: ["/notes", "Notes"], messages: ["/messages", "Messages"], safari: ["/safari", "Safari"], site: ["/safari/site", "Safari · site"],
+  photos: ["/photos", "Photos"], wallet: ["/cartes", "Cartes"], files: ["/fichiers", "Fichiers · CV"], contact: ["/contact", "Contact"] };
 /* notifications ntfy via le relais Cloudflare (ntfy.sh refuse les envois faits directement depuis un site) :
    CV ouvert/téléchargé, clic Calendly, une fois par visite, sans identifiant ni cookie */
 const PINGS = { cv_preview: "📄 CV consulté (aperçu)", cv_download: "⬇️ CV ouvert en PDF", calendly_click: "📅 Clic sur Calendly" };
@@ -897,7 +920,7 @@ const pinged = new Set();
 const ping = name => {
   if (!CONFIG.notif || !PINGS[name] || pinged.has(name) || !/(^|\.)loris-boisnier\.fr$|github\.io$/.test(location.hostname)) return;
   pinged.add(name);
-  const q = new URLSearchParams(location.search);
+  const q = LANDING_Q;
   const src = [q.get("utm_source"), q.get("utm_content"), q.get("utm_campaign")].filter(Boolean).join(" · ") || "source inconnue";
   try { fetch(CONFIG.notif + "?e=" + name, { method: "POST", body: src, mode: "no-cors", keepalive: true }); } catch (e) {}
 };
@@ -906,6 +929,7 @@ const track = (name, params) => {
   try {
     ping(name);
     if (!CONFIG.gaId) return;
+    params = Object.assign({ page_location: pageLoc, page_title: pageTitle }, params || {});
     if (gaOn && window.gtag) gtag("event", name, params || {});
     else if (!gaRefused && gaBuf.length < 80) gaBuf.push([name, params || {}]);
   } catch (e) {}
@@ -914,7 +938,7 @@ const gaStart = () => {
   if (!CONFIG.gaId || gaOn) return; gaOn = true;
   window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
   gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
-  gtag("js", new Date()); gtag("config", CONFIG.gaId, { cookie_expires: 34128000 });
+  gtag("js", new Date()); gtag("config", CONFIG.gaId, { cookie_expires: 34128000, page_location: LANDING_URL, page_title: document.title });
   gaBuf.forEach(([n, p]) => gtag("event", n, p)); gaBuf = [];
   const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CONFIG.gaId); document.head.append(sc);
 };
@@ -1057,6 +1081,9 @@ const open = (k, arg) => {
   if (!V[k]) return;
   if (APPS[k] && badges[k]) { delete badges[k]; drawHome(); }
   if (k === "thread") { const id = String(arg); if (id !== "loris") seen.add("reco"); if (!readT.has(id)) { readT.add(id); if (badges.messages) { badges.messages--; if (!badges.messages) delete badges.messages; drawHome(); } } }
+  if (!cur) hPush("app");
+  const vp = k === "thread" ? (String(arg) === "loris" ? ["/messages/loris", "Conversation avec Loris"] : ["/messages/recommandation", "Recommandation de Nathalie"]) : VPATH[k] || ["/" + k, k];
+  vpage(vp[0], vp[1]);
   track("screen_view_app", { app: k === "thread" ? "conversation_" + arg : k });
   if (APPS[k]) seen.add(k); if (k === "thread" || k === "album") seen.add(k === "thread" ? "messages" : "photos");
   cur = k; render(V[k](arg)); if (k === "thread" && arg === "loris") drawChips(); if (k === "files") showCv(); setGlow(GLOW[k] || GLOW[{ album: "photos", site: "safari" }[k]]);
@@ -1070,7 +1097,7 @@ const webLoad = () => {
 };
 let lastY = 0;
 body.addEventListener("scroll", () => { if (cur !== "safari") return; const y = body.scrollTop; $("#sbar").classList.toggle("mini", y > lastY && y > 40); lastY = y; });
-const goHome = () => { setGlow(GLOW.home); if (cur) { closed++; lastHome = Date.now(); attHome(); } app.className = ""; home.classList.remove("behind"); cur = null; statusDark(false); };
+const goHome = quiet => { setGlow(GLOW.home); if (cur) { closed++; lastHome = Date.now(); attHome(); if (quiet !== true) vpage("/iphone", "Écran d'accueil"); } app.className = ""; home.classList.remove("behind"); cur = null; statusDark(false); };
 
 /* ---------- toast & banner ---------- */
 let tt;
@@ -1129,7 +1156,7 @@ setInterval(pump, 500);
 let unlocked = false, y0 = null, dy = 0;
 const unlock = () => {
   if (unlocked) return; unlocked = true;
-  lock.style.transform = ""; lock.classList.add("gone"); screen.classList.add("on"); setTimeout(() => setFocus(true), 250); gaAsk(); setGlow(GLOW.home); $("#homebar").hidden = false; home.classList.remove("pre");
+  lock.style.transform = ""; lock.classList.add("gone"); screen.classList.add("on"); setTimeout(() => setFocus(true), 250); if (innerWidth > 900) hPush("home"); gaAsk(); vpage("/iphone", "Écran d'accueil"); setGlow(GLOW.home); $("#homebar").hidden = false; home.classList.remove("pre");
   t0 = Date.now();
 };
 lock.addEventListener("pointerdown", e => { if (e.target.closest("a")) return; y0 = e.clientY; dy = 0; lock.style.transition = "none"; });
@@ -1144,12 +1171,12 @@ screen.addEventListener("click", e => {
   const t = e.target;
   const o = t.closest("[data-open]");
   if (o && unlocked) { if (o.closest("#banner")) track("notification_click", { app: o.dataset.open, thread: o.dataset.thr || "" }); $("#banner").classList.remove("show"); return o.dataset.thr ? open("thread", o.dataset.thr) : open(o.dataset.open); }
-  const b = t.closest("[data-back]"); if (b) return b.dataset.back === "home" ? goHome() : open(b.dataset.back);
+  const b = t.closest("[data-back]"); if (b) return b.dataset.back === "home" ? homeUI() : open(b.dataset.back);
   const th = t.closest("[data-thread]"); if (th) return open("thread", th.dataset.thread);
   const pgi = t.closest("[data-page]"); if (pgi) { track("cv_zoom"); openZoom(+pgi.dataset.page); return; }
   const pvb = t.closest("[data-pv]"); if (pvb) { const [k, i] = pvb.dataset.pv.split(":"); return openPv(k, +i); }
   if (t.closest("#pvx")) { $("#pv").classList.remove("on"); setGlow(GLOW.photos); return; } if (t.closest("#pvp")) return pvGo(-1); if (t.closest("#pvnx")) return pvGo(1);
-  if (t.closest("#sbHome")) return goHome();
+  if (t.closest("#sbHome")) return homeUI();
   if (t.closest("#sbReload")) { body.scrollTo({ top: 0, behavior: "smooth" }); document.querySelectorAll(".flip.on").forEach(f => f.classList.remove("on")); return webLoad(); }
   if (t.closest("#sbar.mini")) { $("#sbar").classList.remove("mini"); return; }
   const ce = t.closest("[data-cert]"); if (ce) track("cert_open", { cert: ce.dataset.cert });
@@ -1159,11 +1186,11 @@ screen.addEventListener("click", e => {
   const fv = t.closest("[data-fav]"); if (fv) { e.preventDefault(); $("#site-" + fv.dataset.fav).scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const ak = t.closest("[data-ask]"); if (ak) return ask(ak.dataset.ask);
   if (t.closest("#copyMail")) { navigator.clipboard?.writeText(CONFIG.email).then(() => toast("Adresse e-mail copiée"), () => toast(CONFIG.email)) ?? toast(CONFIG.email); return; }
-  if (t.closest("#homebar")) { $("#banner").classList.remove("show"); return unlocked ? goHome() : unlock(); }
+  if (t.closest("#homebar")) { $("#banner").classList.remove("show"); return unlocked ? homeUI() : unlock(); }
 });
 addEventListener("keydown", e => {
   if ($("#pv").classList.contains("on")) { if (e.key === "ArrowRight") return pvGo(1); if (e.key === "ArrowLeft") return pvGo(-1); if (e.key === "Escape") { setGlow(GLOW.photos); return $("#pv").classList.remove("on"); } }
-  if (e.key === "Escape") { if (zm.classList.contains("on")) return zClose(); goHome(); }
+  if (e.key === "Escape") { if (zm.classList.contains("on")) return zClose(); if (cur) homeUI(); }
   if ((e.key === "Enter" || e.key === " " || e.key === "ArrowUp") && !unlocked) { e.preventDefault(); unlock(); }
 });
 }
