@@ -5,9 +5,9 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Loris Boisnier · Marketing digital &amp; communication</title>
-<link rel="icon" href="favicon.ico?v=202612211005" sizes="48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=202612211005">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=202612211005">
+<link rel="icon" href="favicon.ico?v=202612232219" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=202612232219">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=202612232219">
 <meta name="description" content="Loris Boisnier, marketing digital et communication à Lyon : SEO, refonte de site, Google Analytics 4 et Google Ads. Disponible immédiatement. Parcours, CV et contact.">
 <!-- Aperçu du lien (LinkedIn, e-mail…) -->
 <link rel="canonical" href="https://www.loris-boisnier.fr/">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Loris Boisnier · Marketing digital &amp; communication">
 <meta property="og:description" content="Déverrouillez mon téléphone, il en dit plus qu'un CV.">
-<meta property="og:image" content="https://www.loris-boisnier.fr/apercu-lien.jpg?v=202612211005">
+<meta property="og:image" content="https://www.loris-boisnier.fr/apercu-lien.jpg?v=202612232219">
 <meta property="og:image:alt" content="Loris Boisnier, marketing digital et communication : vous avez trouvé mon téléphone.">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -177,7 +177,7 @@ body.focus .box::after{opacity:.55}
 .pg{margin:auto 0 21px}
 
 /* app shell */
-#app{position:absolute;inset:0;z-index:40;background:var(--app);color:var(--txt);display:flex;flex-direction:column;transform:scale(.4);opacity:0;pointer-events:none;border-radius:40px;transition:transform .42s cubic-bezier(.2,.9,.25,1),opacity .3s,border-radius .4s}
+#app{position:absolute;inset:0;z-index:40;background:var(--app);color:var(--txt);display:flex;flex-direction:column;transform:scale(.4);opacity:0;pointer-events:none;border-radius:40px}
 #app.open{transform:none;opacity:1;pointer-events:auto;border-radius:0}
 .bar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(56px + env(safe-area-inset-top)) 12px 6px;min-height:100px;background:var(--app)}
 @media(max-width:600px){.bar{padding-top:calc(14px + env(safe-area-inset-top));min-height:60px}}
@@ -504,7 +504,7 @@ body.focus .bgsym{opacity:1;transform:none;transition:opacity 1.2s ease .3s,tran
 <div class="brand" aria-hidden="true"><svg viewBox="0 0 99.28 100"><use href="#lb-sym"/></svg><span><b>loris</b>boisnier</span></div>
 <main class="stage">
  <aside class="side">
-  <div class="idn"><img id="sideMe" class="me" alt="Loris Boisnier" width="132" height="132" src="img/loris.webp?v=202612211005" fetchpriority="high"><div class="idt"><h1><span><i>Loris</i></span> <span><i>Boisnier</i></span></h1><p class="role">Marketing digital &amp; communication</p><p class="avl">Disponible immédiatement</p></div></div>
+  <div class="idn"><img id="sideMe" class="me" alt="Loris Boisnier" width="132" height="132" src="img/loris.webp?v=202612232219" fetchpriority="high"><div class="idt"><h1><span><i>Loris</i></span> <span><i>Boisnier</i></span></h1><p class="role">Marketing digital &amp; communication</p><p class="avl">Disponible immédiatement</p></div></div>
   <p class="hook">Vous avez trouvé mon téléphone.<br>Déverrouillez-le, il en dit plus qu'un CV.</p>
   <div class="cta">
    <a class="btn pri" id="sideCal" target="_blank" rel="noopener"><svg class="fic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.2 6.6h11.6M5.4 1.8v2.6M10.6 1.8v2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Réserver un échange de 15 min</a>
@@ -637,11 +637,11 @@ fit(); addEventListener("resize", fit);
    Retour ferme l'app, puis sort du mode focus vers la landing, puis quitte le site */
 const hState = () => (history.state && history.state.lb) || null;
 const hPush = lb => { try { history.pushState({ lb, d: ((history.state && history.state.d) || 0) + 1 }, ""); } catch (e) {} };
-const homeUI = () => hState() === "app" ? history.back() : goHome();
+const homeUI = () => { const s = hState(); if (s === "ov") { $("#pv").classList.remove("on"); if (zm.classList.contains("on")) zClose(); return history.go(-2); } return s === "app" ? history.back() : goHome(); };
 addEventListener("popstate", () => {
   const s = hState();
-  $("#pv").classList.remove("on"); if (typeof zm !== "undefined" && zm.classList.contains("on")) zClose();
-  if (cur && s !== "app") goHome(s === null);
+  if (s !== "ov") { if ($("#pv").classList.contains("on")) { $("#pv").classList.remove("on"); setGlow(GLOW.photos); } if (typeof zm !== "undefined" && zm.classList.contains("on")) zClose(); }
+  if (cur && s !== "app" && s !== "ov") goHome(s === null);
   if (s === null && focusOn && innerWidth > 900) { setFocus(false); vpage(LANDING_URL, document.title); }
   else if (s === "home" && unlocked && !focusOn && innerWidth > 900) { setFocus(true); vpage("/iphone", "Écran d'accueil"); }
 });
@@ -669,7 +669,7 @@ const APPS = {
 const RECOS = CONFIG.recos.filter(r => r.extrait && r.extrait.length).map(r => ({ ...r, extrait: [].concat(r.extrait) }));
 const readT = new Set();
 const badges = {}; /* vides au départ : chaque bannière ajoute 1 au badge de son app */
-const ICONS = {wallet:"img/icons/wallet.webp?v=202612211005",notes:"img/icons/notes.webp?v=202612211005",messages:"img/icons/messages.webp?v=202612211005",safari:"img/icons/safari.webp?v=202612211005",photos:"img/icons/photos.webp?v=202612211005",files:"img/icons/files.webp?v=202612211005",contact:"img/icons/contact.webp?v=202612211005"};
+const ICONS = {wallet:"img/icons/wallet.webp?v=202612232219",notes:"img/icons/notes.webp?v=202612232219",messages:"img/icons/messages.webp?v=202612232219",safari:"img/icons/safari.webp?v=202612232219",photos:"img/icons/photos.webp?v=202612232219",files:"img/icons/files.webp?v=202612232219",contact:"img/icons/contact.webp?v=202612232219"};
 const glyph = k => ICONS[k] ? `<img class="ai" src="${ICONS[k]}" alt="">` : `<svg class="ai"><use href="#${APPS[k].i}"/></svg>`;
 const icon = k => `<button class="app" data-open="${k}" aria-label="${APPS[k].n}">${glyph(k)}<span>${APPS[k].n}</span>${badges[k] ? `<b class="badge">${badges[k]}</b>` : ""}</button>`;
 const drawHome = () => {
@@ -769,7 +769,7 @@ V.thread = id => {
   };
 };
 
-const SHOTS = {fr_d:"img/sites/fr_d.webp?v=202612211005",fr_m:"img/sites/fr_m.webp?v=202612211005",en_d:"img/sites/en_d.webp?v=202612211005",en_m:"img/sites/en_m.webp?v=202612211005"};
+const SHOTS = {fr_d:"img/sites/fr_d.webp?v=202612232219",fr_m:"img/sites/fr_m.webp?v=202612232219",en_d:"img/sites/en_d.webp?v=202612232219",en_m:"img/sites/en_m.webp?v=202612232219"};
 const SITES = [
   { id: "fr", url: "https://reverto.fr", host: "reverto.fr", titre: "Reverto · Les émotions au service de la prévention",
     k: "Stage · janv.–avr. 2024", role: "Assistant marketing digital", t: "Refonte de reverto.fr",
@@ -807,11 +807,11 @@ V.site = id => { const f = SITES.find(x => x.id === id); return {
   <div class="chips2">${f.x.map(c => `<span>${c}</span>`).join("")}</div>
   <a class="btn pri go" href="${f.url}" target="_blank" rel="noopener">Voir le site en ligne</a></article>`
 }; };
-const ME = "img/loris.webp?v=202612211005"; $("#sideMe").src = ME; 
+const ME = "img/loris.webp?v=202612232219"; $("#sideMe").src = ME; 
 const PHC = {"buddha": "#5d90a1", "peak": "#457cb9", "malaysia": "#629dd9", "shibuya": "#9e6960", "seoul": "#5075ae", "fuji": "#5055ae", "marathon": "#976599"};
 const GLOW = { lock: "#2433FF", home: "#2433FF", messages: "#79d495", thread: "#79d495", safari: "#5b5ee0", photos: "#e3a065", wallet: "#f0a040", files: "#6aa6ff", contact: "#a4aec4", cv: "#e6eaf4" };
 const setGlow = c => { const g = document.getElementById("glow"); if (g && c) g.style.backgroundColor = c; };
-const PH = {buddha:"img/photos/buddha.webp?v=202612211005",peak:"img/photos/peak.webp?v=202612211005",malaysia:"img/photos/malaysia.webp?v=202612211005",shibuya:"img/photos/shibuya.webp?v=202612211005",seoul:"img/photos/seoul.webp?v=202612211005",fuji:"img/photos/fuji.webp?v=202612211005",marathon:"img/photos/marathon.webp?v=202612211005"}; const PHT = {buddha:"img/photos/vignettes/buddha.webp?v=202612211005",fuji:"img/photos/vignettes/fuji.webp?v=202612211005",malaysia:"img/photos/vignettes/malaysia.webp?v=202612211005",marathon:"img/photos/vignettes/marathon.webp?v=202612211005",peak:"img/photos/vignettes/peak.webp?v=202612211005",seoul:"img/photos/vignettes/seoul.webp?v=202612211005",shibuya:"img/photos/vignettes/shibuya.webp?v=202612211005"};
+const PH = {buddha:"img/photos/buddha.webp?v=202612232219",peak:"img/photos/peak.webp?v=202612232219",malaysia:"img/photos/malaysia.webp?v=202612232219",shibuya:"img/photos/shibuya.webp?v=202612232219",seoul:"img/photos/seoul.webp?v=202612232219",fuji:"img/photos/fuji.webp?v=202612232219",marathon:"img/photos/marathon.webp?v=202612232219"}; const PHT = {buddha:"img/photos/vignettes/buddha.webp?v=202612232219",fuji:"img/photos/vignettes/fuji.webp?v=202612232219",malaysia:"img/photos/vignettes/malaysia.webp?v=202612232219",marathon:"img/photos/vignettes/marathon.webp?v=202612232219",peak:"img/photos/vignettes/peak.webp?v=202612232219",seoul:"img/photos/vignettes/seoul.webp?v=202612232219",shibuya:"img/photos/vignettes/shibuya.webp?v=202612232219"};
 const SOUV = [
   { p: "marathon", lieu: "Marathon de Lyon", date: "Octobre 2026", txt: "42,195 km, et la médaille au bout. Course et musculation toute l'année, le marathon en point d'orgue." }
 ];
@@ -840,7 +840,7 @@ const pvCount = () => { $("#pvc").textContent = (pvIdx() + 1) + " / " + pvSet.le
 const openPv = (k, i) => {
   pvSet = SETS[k];
   $("#pvs").innerHTML = pvSet.map(v => `<figure><img src="${PH[v.p]}" alt="${v.lieu}"><figcaption><b>${v.lieu}</b><small>${v.date}</small><span>${v.txt}</span></figcaption></figure>`).join("");
-  $("#pv").classList.add("on"); $("#pvs").scrollLeft = i * $("#pvs").clientWidth; pvCount();
+  $("#pv").classList.add("on"); $("#pvs").scrollLeft = i * $("#pvs").clientWidth; pvCount(); if (hState() !== "ov") hPush("ov");
   $("#pv").querySelectorAll(".pvn").forEach(b => b.hidden = pvSet.length < 2);
 };
 const pvGo = d => { const s = $("#pvs"); s.scrollTo({ left: (pvIdx() + d) * s.clientWidth, behavior: "smooth" }); };
@@ -1043,14 +1043,17 @@ const openZoom = i => {
   /* sur ordinateur et tablette, la page s'affiche en grand sur toute la fenêtre ; sur mobile, dans le téléphone */
   const big = innerWidth > 600; zm.classList.toggle("zfull", big); (big ? document.body : zHome).append(zm);
   zs.innerHTML = `<img src="${cvPages[i]}" alt="CV, page ${i + 1}" draggable="false">`; zImg = zs.firstChild; zLevel = 1;
-  zm.classList.add("on"); setGlow(GLOW.cv); zImg.complete ? zFit() : zImg.onload = zFit; zs.scrollTo(0, 0);
+  zm.classList.add("on"); if (hState() !== "ov") hPush("ov"); setGlow(GLOW.cv); zImg.complete ? zFit() : zImg.onload = zFit; zs.scrollTo(0, 0);
   if (big) $("#zclose").focus({ preventScroll: true });
 };
 const zClose = () => { zm.classList.remove("on"); setGlow(GLOW.files); };
+/* fermeture depuis l'interface : passe par l'historique pour que Retour reste cohérent */
+const zCloseUI = () => hState() === "ov" ? history.back() : zClose();
+const pvCloseUI = () => { if (hState() === "ov") return history.back(); $("#pv").classList.remove("on"); setGlow(GLOW.photos); };
 zm.addEventListener("click", e => {
   const t = e.target;
-  if (t.closest("#zin")) zoomBy(1.5); else if (t.closest("#zout")) zoomBy(1 / 1.5); else if (t.closest("#zfit")) setZoom(1); else if (t.closest("#zclose")) zClose();
-  else if (t === zs && zm.classList.contains("zfull") && zLevel <= 1.01) zClose(); /* clic sur le fond : fermer */
+  if (t.closest("#zin")) zoomBy(1.5); else if (t.closest("#zout")) zoomBy(1 / 1.5); else if (t.closest("#zfit")) setZoom(1); else if (t.closest("#zclose")) zCloseUI();
+  else if (t === zs && zm.classList.contains("zfull") && zLevel <= 1.01) zCloseUI(); /* clic sur le fond : fermer */
   else return;
   e.stopPropagation();
 });
@@ -1081,7 +1084,22 @@ addEventListener("pointerup", () => { if (drag) { drag = null; zs.classList.remo
 let cur = null, closed = 0;
 const seen = new Set();
 const statusDark = on => { $("#status").classList.toggle("dark", on); $("#homebar").classList.toggle("dark", on); };
-const render = v => { app.className = "open " + (v.cls || ""); bar.innerHTML = v.bar; body.innerHTML = v.html; body.scrollTop = 0; };
+/* ouverture / fermeture d'une app : l'état final est posé tout de suite par la classe, l'animation se joue par-dessus.
+   Si Safari iOS l'interrompt (changement d'app, écran verrouillé, barre d'adresse qui bouge), l'app reste en plein écran
+   au lieu de rester figée à 40 % comme avec l'ancienne transition CSS */
+let appAnim = null;
+const animApp = on => {
+  try { if (appAnim) appAnim.cancel(); } catch (e) {}
+  appAnim = null;
+  if (!app.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const shut = { transform: "scale(.4)", opacity: 0, borderRadius: "40px" }, full = { transform: "none", opacity: 1, borderRadius: "0px" };
+  const ms = on ? 420 : 300, a = app.animate(on ? [shut, full] : [full, shut], { duration: ms, easing: "cubic-bezier(.2,.9,.25,1)" });
+  appAnim = a;
+  setTimeout(() => { try { if (a.playState === "running") a.finish(); } catch (e) {} }, ms + 300);
+};
+const settleApp = () => { try { if (appAnim) appAnim.finish(); } catch (e) {} };
+document.addEventListener("visibilitychange", settleApp); addEventListener("pageshow", settleApp); addEventListener("pagehide", settleApp);
+const render = v => { const was = app.classList.contains("open"); app.className = "open " + (v.cls || ""); if (!was) animApp(true); bar.innerHTML = v.bar; body.innerHTML = v.html; body.scrollTop = 0; };
 const open = (k, arg) => {
   if (!V[k]) return;
   if (APPS[k] && badges[k]) { delete badges[k]; drawHome(); }
@@ -1102,7 +1120,7 @@ const webLoad = () => {
 };
 let lastY = 0;
 body.addEventListener("scroll", () => { if (cur !== "safari") return; const y = body.scrollTop; $("#sbar").classList.toggle("mini", y > lastY && y > 40); lastY = y; });
-const goHome = quiet => { setGlow(GLOW.home); if (cur) { closed++; lastHome = Date.now(); attHome(); if (quiet !== true) vpage("/iphone", "Écran d'accueil"); } app.className = ""; home.classList.remove("behind"); cur = null; statusDark(false); };
+const goHome = quiet => { setGlow(GLOW.home); if (cur) { closed++; lastHome = Date.now(); attHome(); if (quiet !== true) vpage("/iphone", "Écran d'accueil"); } if (app.classList.contains("open")) animApp(false); app.className = ""; home.classList.remove("behind"); cur = null; statusDark(false); };
 
 /* ---------- toast & banner ---------- */
 let tt;
@@ -1180,7 +1198,7 @@ screen.addEventListener("click", e => {
   const th = t.closest("[data-thread]"); if (th) return open("thread", th.dataset.thread);
   const pgi = t.closest("[data-page]"); if (pgi) { track("cv_zoom"); openZoom(+pgi.dataset.page); return; }
   const pvb = t.closest("[data-pv]"); if (pvb) { const [k, i] = pvb.dataset.pv.split(":"); return openPv(k, +i); }
-  if (t.closest("#pvx")) { $("#pv").classList.remove("on"); setGlow(GLOW.photos); return; } if (t.closest("#pvp")) return pvGo(-1); if (t.closest("#pvnx")) return pvGo(1);
+  if (t.closest("#pvx")) return pvCloseUI(); if (t.closest("#pvp")) return pvGo(-1); if (t.closest("#pvnx")) return pvGo(1);
   if (t.closest("#sbHome")) return homeUI();
   if (t.closest("#sbReload")) { body.scrollTo({ top: 0, behavior: "smooth" }); document.querySelectorAll(".flip.on").forEach(f => f.classList.remove("on")); return webLoad(); }
   if (t.closest("#sbar.mini")) { $("#sbar").classList.remove("mini"); return; }
@@ -1194,8 +1212,8 @@ screen.addEventListener("click", e => {
   if (t.closest("#homebar")) { $("#banner").classList.remove("show"); return unlocked ? homeUI() : unlock(); }
 });
 addEventListener("keydown", e => {
-  if ($("#pv").classList.contains("on")) { if (e.key === "ArrowRight") return pvGo(1); if (e.key === "ArrowLeft") return pvGo(-1); if (e.key === "Escape") { setGlow(GLOW.photos); return $("#pv").classList.remove("on"); } }
-  if (e.key === "Escape") { if (zm.classList.contains("on")) return zClose(); if (cur) homeUI(); }
+  if ($("#pv").classList.contains("on")) { if (e.key === "ArrowRight") return pvGo(1); if (e.key === "ArrowLeft") return pvGo(-1); if (e.key === "Escape") return pvCloseUI(); }
+  if (e.key === "Escape") { if (zm.classList.contains("on")) return zCloseUI(); if (cur) homeUI(); }
   if ((e.key === "Enter" || e.key === " " || e.key === "ArrowUp") && !unlocked) { e.preventDefault(); unlock(); }
 });
 }
