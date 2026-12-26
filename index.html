@@ -22,7 +22,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Données structurées : aident Google à relier ce site à la personne « Loris Boisnier » -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://www.loris-boisnier.fr/","name":"Loris Boisnier · Marketing digital & communication","inLanguage":"fr-FR","dateModified":"2026-12-14","mainEntity":{"@type":"Person","@id":"https://www.loris-boisnier.fr/#loris","name":"Loris Boisnier","givenName":"Loris","familyName":"Boisnier","jobTitle":"Marketing digital & communication","description":"Spécialisé en marketing digital et communication : SEO, refonte de site, emailing et marketing automation, Google Analytics 4 et Google Ads.","url":"https://www.loris-boisnier.fr/","image":"https://www.loris-boisnier.fr/loris-boisnier.jpg","address":{"@type":"PostalAddress","addressLocality":"Lyon","addressCountry":"FR"},"sameAs":["https://www.linkedin.com/in/loris-boisnier-a32311258/"],"knowsAbout":["Marketing digital","Communication","SEO","Refonte de site web","Emailing","Marketing automation","Google Analytics 4","Google Ads","Traffic management"],"knowsLanguage":["fr","en"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Certification Google Analytics","credentialCategory":"Certification","recognizedBy":{"@type":"Organization","name":"Google"},"dateCreated":"2026-11-24","expires":"2027-11-24","url":"https://skillshop.credential.net/d6d93f37-bd8e-484a-8c49-47574bd1d910"},{"@type":"EducationalOccupationalCredential","name":"Certification Google Ads sur le Réseau de Recherche","credentialCategory":"Certification","recognizedBy":{"@type":"Organization","name":"Google"},"dateCreated":"2026-11-26","expires":"2027-11-26","url":"https://skillshop.credential.net/190010bd-2d24-4f80-ad5e-88288cd7c378"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://www.loris-boisnier.fr/","name":"Loris Boisnier · Marketing digital & communication","inLanguage":"fr-FR","dateModified":"2026-12-14","mainEntity":{"@type":"Person","@id":"https://www.loris-boisnier.fr/#loris","name":"Loris Boisnier","givenName":"Loris","familyName":"Boisnier","jobTitle":"Marketing digital & communication","description":"Spécialisé en marketing digital et communication : SEO, refonte de site, emailing et marketing automation, Google Analytics 4 et Google Ads.","url":"https://www.loris-boisnier.fr/","image":"https://www.loris-boisnier.fr/loris-boisnier.jpg","address":{"@type":"PostalAddress","addressLocality":"Lyon","addressCountry":"FR"},"sameAs":["https://www.linkedin.com/in/loris-boisnier-a32311258/"],"knowsAbout":["Marketing digital","Communication","SEO","Refonte de site web","Emailing","Marketing automation","Google Analytics 4","Google Ads","Traffic management"],"knowsLanguage":["fr","en"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Certification Google Analytics","credentialCategory":"Certification","recognizedBy":{"@type":"Organization","name":"Google"},"dateCreated":"2026-11-24","expires":"2027-11-24","url":"https://skillshop.credential.net/d6d93f37-bd8e-484a-8c49-47574bd1d910"},{"@type":"EducationalOccupationalCredential","name":"Certification Google Ads sur le Réseau de Recherche","credentialCategory":"Certification","recognizedBy":{"@type":"Organization","name":"Google"},"dateCreated":"2026-11-26","expires":"2027-11-26","url":"https://skillshop.credential.net/190010bd-2d24-4f80-ad5e-88288cd7c378"},{"@type":"EducationalOccupationalCredential","name":"Certification Les fondamentaux de l'AEO","credentialCategory":"Certification","recognizedBy":{"@type":"Organization","name":"HubSpot Academy"},"url":"https://app-eu1.hubspot.com/academy/achievements/3n7xhw7m/fr/1/loris-boisnier/certification-les-fondamentaux-de-laeo"},{"@type":"EducationalOccupationalCredential","name":"AI Fluency: Framework & Foundations","credentialCategory":"Certificate","recognizedBy":{"@type":"Organization","name":"Anthropic"},"url":"https://academy.claude.com/verify/ebeb3b6f282e86cce6b85ce21ecd7e83"}]}}</script>
 <link rel="preload" href="sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -326,22 +326,40 @@ body.focus .box::after{opacity:.55}
 .att-box b{display:block;padding:18px 16px 4px;font-size:16px;line-height:1.3}.att-box p{margin:0;padding:0 16px 16px;font-size:13px;line-height:1.35;color:#333}
 .att-box button{display:block;width:100%;min-height:44px;border-top:.5px solid rgba(60,60,67,.3);color:#0a84ff;font-size:16px}.att-box #attYes{font-weight:600}
 /* Cartes (façon Wallet) : les certifications l'une sous l'autre, chacune avec son lien de vérification */
-.wl{display:grid;gap:22px}
-.wi{display:grid;gap:10px}
-.wc{position:relative;display:flex;flex-direction:column;width:100%;aspect-ratio:1.586;box-sizing:border-box;padding:16px 18px 17px;border-radius:16px;overflow:hidden;color:#fff;
- background:radial-gradient(120% 95% at 0% 0%,rgba(255,255,255,.22),rgba(255,255,255,0) 48%),linear-gradient(150deg,var(--c1),var(--c2) 52%,var(--c3));
- box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),0 10px 26px -10px rgba(10,14,40,.45)}
+/* pile façon Wallet : hauteur de carte = largeur / 1,586 (container query) */
+.ww{container-type:inline-size}
+.wl{--h:calc(100cqw / 1.586);--peek:60px;--gap:12px;position:relative;height:calc((var(--n) - 1) * var(--peek) + var(--h));transition:height .45s cubic-bezier(.2,.9,.25,1)}
+.wl.sel{height:calc(var(--h) + var(--gap) + 46px + 24px + (var(--n) - 1) * var(--peek))}
+.wl .wc{position:absolute;left:0;top:0;transform:translateY(calc(var(--i) * var(--peek)));z-index:var(--i);clip-path:inset(0 0 0 0 round 18px);transition:transform .45s cubic-bezier(.2,.9,.25,1),clip-path .45s cubic-bezier(.2,.9,.25,1),box-shadow .3s;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.3),0 -8px 20px -6px rgba(0,0,0,.28);border:0;text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wl.sel .wc{transform:translateY(calc(var(--h) + var(--gap) + 46px + 24px + var(--j) * var(--peek)));z-index:calc(var(--i) + 1)}
+.wl.sel .wc.on{transform:none;z-index:20}
+/* pile ouverte : chaque carte rangée est réduite à sa bande d'en-tête (coins arrondis compris), la dernière s'arrête net */
+.wl.sel .wc:not(.on){clip-path:inset(0 0 calc(100% - var(--peek) - 20px) 0 round 18px)}
+.wl.sel .wc.last{clip-path:inset(0 0 calc(100% - var(--peek)) 0 round 18px)}
+.wl .wc-go{position:absolute;left:0;right:0;top:calc(var(--h) + var(--gap));opacity:0;pointer-events:none;transition:opacity .25s}
+.wl.sel .wc-go{opacity:1;pointer-events:auto;transition:opacity .3s .2s}
+@media(prefers-reduced-motion:reduce){.wl,.wl .wc{transition:none}}
+.wc{display:flex;flex-direction:column;width:100%;aspect-ratio:1.586;box-sizing:border-box;padding:16px 18px 16px;border-radius:18px;overflow:hidden;color:#fff;isolation:isolate;
+ background:radial-gradient(130% 90% at 0% 0%,rgba(255,255,255,.2),rgba(255,255,255,0) 46%),linear-gradient(155deg,var(--c1),var(--c2) 55%,var(--c3));
+ box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.28),0 10px 26px -10px rgba(10,14,40,.45)}
+/* texture discrète d'arcs concentriques à droite, comme sur les cartes premium */
+.wc::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:repeating-radial-gradient(circle at 112% 118%,rgba(255,255,255,0) 0 14px,rgba(255,255,255,.075) 14px 15px);
+ -webkit-mask:linear-gradient(115deg,transparent 38%,#000 78%);mask:linear-gradient(115deg,transparent 38%,#000 78%)}
+/* reflet en biais */
+.wc::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 46%,rgba(255,255,255,0) 60%)}
 .wc-wm{position:absolute;right:-26px;bottom:-34px;width:170px;height:170px;fill:#fff;opacity:.1;pointer-events:none}
-.wc-top{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
-.wc-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35)}
+.wc-top{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:-.005em}
+.wc-ic{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35)}
 .wc-ic svg{width:17px;height:17px;fill:#fff}
+.wc-logo{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2),inset 0 0 0 .5px rgba(0,0,0,.06)}.wc-logo img{display:block;width:21px;height:21px;object-fit:contain}
 .wc-org{flex:1;opacity:.95}
-.wc-ok{display:flex;align-items:center;gap:4px;padding:3px 9px 3px 6px;border-radius:999px;background:rgba(255,255,255,.2);font-size:12px}
+.wc-ok{display:flex;align-items:center;gap:4px;padding:4px 10px 4px 7px;border-radius:999px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3);font-size:11.5px;font-weight:600;letter-spacing:.01em}
 .wc-ok svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.wc-t{margin-top:auto;font-size:21px;font-weight:700;line-height:1.15;letter-spacing:-.01em;max-width:92%}
-.wc-t small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:3px}
-.wc-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.wc-exp{text-align:right}.wc-exp small{display:block;font-size:9px;font-weight:500;opacity:.75;letter-spacing:.08em}
+.wc-t{margin-top:auto;font-size:22px;font-weight:700;line-height:1.12;letter-spacing:-.02em;max-width:90%;text-wrap:balance;text-shadow:0 1px 2px rgba(0,0,0,.12)}
+.wc-t small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin-bottom:5px;text-shadow:none}
+.wc-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:12px;padding-top:10px;border-top:.5px solid rgba(255,255,255,.28);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.wc-exp{text-align:right}.wc-exp small{display:block;font-size:8.5px;font-weight:500;opacity:.7;letter-spacing:.14em;margin-bottom:2px}
 .wc-go{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;background:var(--card);color:var(--blue);font-size:16px;font-weight:600;text-decoration:none}
 .wc-go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wc-go:active{opacity:.7}
@@ -587,8 +605,10 @@ const CONFIG = {
   ],
   // Certifications : nom, organisme, dates (texte libre, laisse vide si inconnue) et lien de vérification public.
   certs: [
-    { nom: "Certification Google Analytics", court: "Google Analytics", ic: "bars", org: "Google · Skillshop", obtenue: "24 nov. 2026", expire: "24 nov. 2027", url: "https://skillshop.credential.net/d6d93f37-bd8e-484a-8c49-47574bd1d910", c: ["#EE8A12", "#CF6100", "#933900"] },
-    { nom: "Certification Google Ads sur le Réseau de Recherche", court: "Google Ads · Réseau de Recherche", ic: "search", org: "Google · Skillshop", obtenue: "26 nov. 2026", expire: "26 nov. 2027", url: "https://skillshop.credential.net/190010bd-2d24-4f80-ad5e-88288cd7c378", c: ["#3D86F5", "#1A5FD6", "#0A3A94"] }
+    { nom: "Certification Google Analytics", court: "Google Analytics", ic: "bars", logo: "google", org: "Google Skillshop", plat: "Skillshop", obtenue: "nov. 2026", expire: "24 nov. 2027", url: "https://skillshop.credential.net/d6d93f37-bd8e-484a-8c49-47574bd1d910", c: ["#EE8A12", "#CF6100", "#933900"] },
+    { nom: "Certification Google Ads sur le Réseau de Recherche", court: "Google Ads · Réseau de Recherche", ic: "search", logo: "google", org: "Google Skillshop", plat: "Skillshop", obtenue: "nov. 2026", expire: "26 nov. 2027", url: "https://skillshop.credential.net/190010bd-2d24-4f80-ad5e-88288cd7c378", c: ["#3D86F5", "#1A5FD6", "#0A3A94"] },
+    { nom: "Certification Les fondamentaux de l'AEO", court: "Les fondamentaux de l'AEO", ic: "answer", logo: "hubspot", org: "HubSpot Academy", plat: "HubSpot Academy", obtenue: "déc. 2026", url: "https://app-eu1.hubspot.com/academy/achievements/3n7xhw7m/fr/1/loris-boisnier/certification-les-fondamentaux-de-laeo", c: ["#FF7A59", "#F0533A", "#B32F22"] },
+    { nom: "AI Fluency : Framework & Foundations", court: "AI Fluency : Framework & Foundations", ic: "spark", logo: "claude", org: "Claude Academy", plat: "Claude Academy", obtenue: "déc. 2026", url: "https://academy.claude.com/verify/ebeb3b6f282e86cce6b85ce21ecd7e83", c: ["#4A3D36", "#2B231F", "#141010"] }
   ],
   // Photos : les images sont intégrées plus bas (const PH).
 };
@@ -848,22 +868,38 @@ $("#pvs").addEventListener("scroll", () => pvSet && pvCount());
 
 const CERT_IC = {
   bars: '<rect x="3" y="13" width="4.5" height="8" rx="2.25"/><rect x="9.75" y="8" width="4.5" height="13" rx="2.25"/><rect x="16.5" y="3" width="4.5" height="18" rx="2.25"/>',
+  answer: '<path d="M4 4h16a1.5 1.5 0 011.5 1.5v10A1.5 1.5 0 0120 17h-7.6l-4.3 3.6a.6.6 0 01-1-.46V17H4a1.5 1.5 0 01-1.5-1.5v-10A1.5 1.5 0 014 4zm3.5 5.25a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5zm4.5 0a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5zm4.5 0a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5z"/>',
+  spark: '<path d="M12 2.5c.5 0 .9.35 1 .84.62 3.9 2.36 5.64 6.26 6.26a1 1 0 010 1.98c-3.9.62-5.64 2.36-6.26 6.26a1 1 0 01-1.98 0c-.62-3.9-2.36-5.64-6.26-6.26a1 1 0 010-1.98c3.9-.62 5.64-2.36 6.26-6.26.1-.49.5-.84 1-.84zM18.5 15.5c.3 0 .55.2.6.5.25 1.45.95 2.15 2.4 2.4a.6.6 0 010 1.2c-1.45.25-2.15.95-2.4 2.4a.6.6 0 01-1.2 0c-.25-1.45-.95-2.15-2.4-2.4a.6.6 0 010-1.2c1.45-.25 2.15-.95 2.4-2.4.05-.3.3-.5.6-.5z"/>',
   search: '<path d="M10.5 3a7.5 7.5 0 015.96 12.05l4.25 4.24a1.25 1.25 0 01-1.77 1.77l-4.24-4.25A7.5 7.5 0 1110.5 3zm0 2.5a5 5 0 100 10 5 5 0 000-10z"/>'
 };
+/* Cartes : pile façon Apple Wallet. Au repos, on voit le haut de chaque carte et la dernière en entier ;
+   une carte touchée passe devant, en entier, avec son bouton de vérification, les autres se rangent en bas */
+/* logos des organismes (fournis par Loris), affichés tels quels dans une pastille blanche */
+const CERT_LOGO = { google: "data:image/webp;base64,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", hubspot: "data:image/webp;base64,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", claude: "data:image/webp;base64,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" };
+const wcard = (c, i) => `<button class="wc" data-wc="${i}" style="--i:${i};--c1:${c.c[0]};--c2:${c.c[1]};--c3:${c.c[2] || c.c[1]}" aria-label="${esc(c.court || c.nom)}, ${esc(c.org)}">
+    ${CERT_LOGO[c.logo] ? "" : `<svg class="wc-wm" viewBox="0 0 24 24" aria-hidden="true">${CERT_IC[c.ic] || CERT_IC.bars}</svg>`}
+    <span class="wc-top">${CERT_LOGO[c.logo] ? `<span class="wc-ic wc-logo"><img src="${CERT_LOGO[c.logo]}" alt="" width="22" height="22"></span>` : `<span class="wc-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${CERT_IC[c.ic] || CERT_IC.bars}</svg></span>`}<span class="wc-org">${esc(c.org)}</span><span class="wc-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Certifié</span></span>
+    <span class="wc-t"><small>Certification</small>${esc(c.court || c.nom)}</span>
+    <span class="wc-bot"><span>Loris Boisnier</span>${c.obtenue ? `<span class="wc-exp"><small>Obtenue en</small>${esc(c.obtenue)}</span>` : ""}</span>
+   </button>`;
 V.wallet = () => ({
   bar: backBtn("Accueil", "home") + `<span class="r"></span>`,
-  html: `<h1 class="big">Cartes</h1><div class="sec" style="margin-top:0">Certifications Google</div>
-  <div class="wl">${CONFIG.certs.map(c => `<div class="wi">
-   <div class="wc" style="--c1:${c.c[0]};--c2:${c.c[1]};--c3:${c.c[2] || c.c[1]}">
-    <svg class="wc-wm" viewBox="0 0 24 24" aria-hidden="true">${CERT_IC[c.ic] || CERT_IC.bars}</svg>
-    <span class="wc-top"><span class="wc-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${CERT_IC[c.ic] || CERT_IC.bars}</svg></span><span class="wc-org">Google Skillshop</span><span class="wc-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Certifié</span></span>
-    <span class="wc-t"><small>Certification</small>${esc(c.court || c.nom)}</span>
-    <span class="wc-bot"><span>Loris Boisnier</span>${c.expire ? `<span class="wc-exp"><small>Valide jusqu'au</small>${esc(c.expire.replace(/^\d+\s/, ""))}</span>` : ""}</span>
-   </div>
-   <a class="wc-go" href="${esc(c.url)}" target="_blank" rel="noopener" data-cert="${esc(c.court || c.nom)}">Vérifier sur Skillshop<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.2 3.8 4 12"/></svg></a>
-  </div>`).join("")}</div>
-  <p class="cap">Chaque bouton ouvre le certificat sur la plateforme officielle de Google.</p>`
+  html: `<h1 class="big">Cartes</h1><div class="sec" style="margin-top:0">Certifications · ${CONFIG.certs.length}</div>
+  <div class="ww"><div class="wl" id="wl" style="--n:${CONFIG.certs.length}">${CONFIG.certs.map(wcard).join("")}
+   <a class="wc-go" id="wgo" href="#" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">Vérifier<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.2 3.8 4 12"/></svg></a>
+  </div></div>
+  <p class="cap" id="wcap">Touchez une carte pour l'afficher, touchez-la à nouveau pour revenir à la pile. Chaque certificat se vérifie sur la plateforme officielle qui l'a délivré.</p>`
 });
+const walletSel = k => {
+  const wl = $("#wl"); if (!wl) return;
+  const n = CONFIG.certs.length, on = k >= 0 && k < n;
+  wl.classList.toggle("sel", on);
+  let j = 0;
+  wl.querySelectorAll(".wc").forEach((el, i) => { const me = on && i === k; el.classList.toggle("on", me); el.classList.toggle("last", on && !me && j === n - 2); el.style.setProperty("--j", me ? 0 : j++); el.setAttribute("aria-expanded", me); });
+  const go = $("#wgo"), c = CONFIG.certs[k];
+  if (on) { go.href = c.url; go.dataset.cert = c.court || c.nom; go.firstChild.textContent = "Vérifier sur " + c.plat; go.tabIndex = 0; go.removeAttribute("aria-hidden"); }
+  else { go.tabIndex = -1; go.setAttribute("aria-hidden", "true"); }
+};
 V.files = () => ({
   bar: backBtn("Accueil", "home") + `<span class="r"></span>`,
   html: `<h1 class="big">Récents</h1>
@@ -884,16 +920,16 @@ V.contact = () => ({
   bar: backBtn("Accueil", "home") + `<span class="r"></span>`,
   html: `<div class="ct"><img class="av me2" src="${ME}" alt="Loris Boisnier"><h2>Loris Boisnier</h2><p>Marketing digital &amp; communication</p></div>
   <a class="btn pri ct-cal" href="${esc(CONFIG.calendly)}" target="_blank" rel="noopener">Réserver un échange de 15 min</a>
-  <div class="acts">${act("sms:" + CONFIG.tel.replace(/\s/g, ""), "msg", "message")}${act(telHref, "tel", "appeler")}${act(mail, "mail", "e-mail")}${act(CONFIG.linkedin, "in", "LinkedIn")}</div>
+  <div class="acts">${act("sms:" + CONFIG.tel.replace(/\s/g, ""), "msg", "Message")}${act(telHref, "tel", "Appeler")}${act(mail, "mail", "E-mail")}${act(CONFIG.linkedin, "in", "LinkedIn")}</div>
   <div class="card">
-   <div class="fld"><small>e-mail</small><a href="${esc(mail)}">${esc(CONFIG.email)}</a></div>
-   <div class="fld"><small>mobile</small><a href="${esc(telHref)}">${esc(CONFIG.tel)}</a></div>
+   <div class="fld"><small>E-mail</small><a href="${esc(mail)}">${esc(CONFIG.email)}</a></div>
+   <div class="fld"><small>Mobile</small><a href="${esc(telHref)}">${esc(CONFIG.tel)}</a></div>
    <div class="fld"><small>LinkedIn</small><a href="${esc(CONFIG.linkedin)}" target="_blank" rel="noopener">${esc(CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/, ""))}</a></div>
   </div>
   <div class="sec">Infos</div><div class="card">
-   <div class="fld"><small>disponibilité</small><span>Immédiate</span></div>
-   <div class="fld"><small>localisation</small><span>Lyon et alentours · ouvert au reste de la France et à l'international</span></div>
-   <div class="fld"><small>contrat recherché</small><span>CDI ou CDD</span></div>
+   <div class="fld"><small>Disponibilité</small><span>Immédiate</span></div>
+   <div class="fld"><small>Localisation</small><span>Lyon et alentours · ouvert au reste de la France et à l'international</span></div>
+   <div class="fld"><small>Contrat recherché</small><span>CDI ou CDD</span></div>
   </div>
   <div class="sec"></div><div class="card"><button class="row" id="copyMail" style="color:var(--blue);justify-content:center">Copier l'adresse e-mail</button></div>
   <div class="sec"></div><div class="card"><button class="row" data-privacy style="color:var(--blue);justify-content:center">Confidentialité</button></div>
@@ -1202,6 +1238,7 @@ screen.addEventListener("click", e => {
   if (t.closest("#sbHome")) return homeUI();
   if (t.closest("#sbReload")) { body.scrollTo({ top: 0, behavior: "smooth" }); document.querySelectorAll(".flip.on").forEach(f => f.classList.remove("on")); return webLoad(); }
   if (t.closest("#sbar.mini")) { $("#sbar").classList.remove("mini"); return; }
+  const wc = t.closest("[data-wc]"); if (wc) { const k = +wc.dataset.wc; return walletSel(wc.classList.contains("on") ? -1 : k); }
   const ce = t.closest("[data-cert]"); if (ce) track("cert_open", { cert: ce.dataset.cert });
   const fl = t.closest("[data-flip]"); if (fl) { if (!fl.closest(".flip").classList.contains("on")) track("project_flip", { project: fl.closest(".flip").querySelector("h3")?.textContent || "" }); fl.closest(".flip").classList.toggle("on"); return; }
   const st = t.closest("[data-site]"); if (st) return open("site", st.dataset.site);
