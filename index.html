@@ -217,6 +217,7 @@ body.focus .box::after{opacity:.55}
 .who{text-align:center;margin:0 0 14px}.who .av{margin:0 auto 6px;width:58px;height:58px;font-size:22px}
 .av{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;background:linear-gradient(160deg,#a8afbf,#7c8395)}
 .av.lb{background:linear-gradient(160deg,#ffb58a,#e8615a)}
+.av.me2{object-fit:cover;background:#EEF0F6}
 .bub{max-width:78%;padding:9px 14px;border-radius:20px;font-size:16px;line-height:1.35;animation:in .35s ease both}
 .bub.in{align-self:flex-start;background:#e9e9eb;background:light-dark(#e9e9eb,#26252a);border-bottom-left-radius:6px}
 .bub.out{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
@@ -717,7 +718,7 @@ V.notes = () => ({
 V.messages = () => ({
   bar: backBtn("Accueil", "home") + `<span class="r"></span>`,
   html: `<h1 class="big">Messages</h1><div class="card">
-   <button class="row" data-thread="loris">${readT.has("loris") ? "" : '<span class="dot"></span>'}<span class="av lb">LB</span><span class="t"><b>Loris</b><span>Hello ! Moi c'est Loris, je travaille dans le marketing digital…</span></span>${chev}</button>
+   <button class="row" data-thread="loris">${readT.has("loris") ? "" : '<span class="dot"></span>'}<img class="av me2" src="${ME}" alt="" width="44" height="44"><span class="t"><b>Loris</b><span>Hello ! Moi c'est Loris, je travaille dans le marketing digital…</span></span>${chev}</button>
    ${RECOS.map((r, i) => `<button class="row" data-thread="${i}">${readT.has(String(i)) ? "" : '<span class="dot"></span>'}<span class="av">${esc(r.nom[0])}</span><span class="t"><b>${esc(r.nom)}</b><span>${esc(r.extrait[0])}</span></span>${chev}</button>`).join("")}
   </div>`
 });
@@ -775,7 +776,7 @@ const ask = (k) => {
 V.thread = id => {
   if (id === "loris") return {
     bar: backBtn("Messages", "messages") + `<span class="r"></span>`,
-    html: `<div class="who"><div class="av lb">LB</div><b>Loris</b></div><div class="thread" id="th"><div class="stamp">Aujourd'hui</div>${CONVO.map(m => bubble(m)).join("")}</div><div class="chips" id="chips"></div>`
+    html: `<div class="who"><img class="av me2" src="${ME}" alt="" width="58" height="58"><b>Loris</b></div><div class="thread" id="th"><div class="stamp">Aujourd'hui</div>${CONVO.map(m => bubble(m)).join("")}</div><div class="chips" id="chips"></div>`
   };
   const r = RECOS[+id];
   return {
