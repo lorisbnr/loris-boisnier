@@ -790,6 +790,8 @@ const APPS = {
 };
 const RECOS = CONFIG.recos.filter(r => r.extrait && r.extrait.length).map(r => ({ ...r, extrait: [].concat(r.extrait) }));
 const readT = new Set();
+/* le message de Nathalie n'est dans la liste qu'une fois reçu : avec sa notif, ou si on l'a ouvert depuis « Vos points forts ? » */
+const recoIn = () => done.has("reco") || seen.has("reco") ? RECOS : [];
 const badges = {}; /* vides au départ : chaque bannière ajoute 1 au badge de son app */
 const ICONS = {wallet:"img/icons/wallet.webp?v=202612232219",notes:"img/icons/notes.webp?v=202612232219",messages:"img/icons/messages.webp?v=202612232219",safari:"img/icons/safari.webp?v=202612232219",photos:"img/icons/photos.webp?v=202612232219",files:"img/icons/files.webp?v=202612232219",contact:"img/icons/contact.webp?v=202612232219"};
 const glyph = k => ICONS[k] ? `<img class="ai" src="${ICONS[k]}" alt="">` : `<svg class="ai"><use href="#${APPS[k].i}"/></svg>`;
@@ -820,7 +822,7 @@ V.messages = () => ({
   bar: backBtn("Accueil", "home") + `<span class="r"></span>`,
   html: `<h1 class="big">Messages</h1><div class="card">
    <button class="row" data-thread="loris">${readT.has("loris") ? "" : '<span class="dot"></span>'}<img class="av me2" src="${ME}" alt="" width="44" height="44"><span class="t"><b>Loris</b><span>Hello ! Moi c'est Loris, je travaille dans le marketing digital…</span></span>${chev}</button>
-   ${RECOS.map((r, i) => `<button class="row" data-thread="${i}">${readT.has(String(i)) ? "" : '<span class="dot"></span>'}<span class="av">${esc(r.nom[0])}</span><span class="t"><b>${esc(r.nom)}</b><span>${esc(r.extrait[0])}</span></span>${chev}</button>`).join("")}
+   ${recoIn().map((r, i) => `<button class="row" data-thread="${i}">${readT.has(String(i)) ? "" : '<span class="dot"></span>'}<span class="av">${esc(r.nom[0])}</span><span class="t"><b>${esc(r.nom)}</b><span>${esc(r.extrait[0])}</span></span>${chev}</button>`).join("")}
   </div>`
 });
 /* conversation Loris : questions au choix */
@@ -1306,10 +1308,13 @@ const banner = n => {
 };
 const pump = () => {
   if (attState === "shown" && $("#att").classList.contains("on")) return;
-  if (!unlocked || cur || Date.now() - lastBanner < 8000 || Date.now() - lastHome < 700) return;
+  /* le visiteur a ouvert l'app de la dernière notif : la suivante part environ 1 s après son retour à l'accueil, sans autre délai */
+  const quick = pending && seen.has(pending.skip || pending.a);
+  if (!unlocked || cur || Date.now() - lastHome < 900 || (!quick && Date.now() - lastBanner < 8000)) return;
   if (pending && !seen.has(pending.skip || pending.a) && Date.now() - lastBanner < WAIT_MAX) return;
   const s = (Date.now() - t0) / 1000;
-  const n = NOTIFS.find(n => !done.has(n.id) && !seen.has(n.skip || n.a) && n.when(s));
+  const ready = n => n.when(s) || (quick && n.id !== "cta" && (n.id !== "reco" || RECOS.length));
+  const n = NOTIFS.find(n => !done.has(n.id) && !seen.has(n.skip || n.a) && ready(n));
   NOTIFS.forEach(x => { if (!done.has(x.id) && seen.has(x.skip || x.a)) done.add(x.id); });
   if (n) banner(n);
   photoDot();
