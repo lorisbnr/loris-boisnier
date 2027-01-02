@@ -177,11 +177,22 @@ body.focus .box::after{opacity:.55}
 #home{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;padding:calc(66px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s}
 #home.pre{transform:scale(1.12);opacity:0}
 #home.behind{transform:scale(.92);filter:blur(4px);opacity:.6}
-.widget{border-radius:24px;padding:16px 18px;background:rgba(255,255,255,.2);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);margin-bottom:26px;text-align:left;width:100%;box-shadow:0 0 0 .5px rgba(255,255,255,.3) inset}
-.widget .w1{font-size:13px;font-weight:600;opacity:.85;display:flex;align-items:center;gap:6px}
-.widget .w1 i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(48,209,88,.3)}
-.widget .w2{font-size:22px;font-weight:700;line-height:1.15;margin:6px 0 4px}
-.widget .w3{font-size:14px;opacity:.88}
+/* widget d'accueil : Calendrier iOS, format moyen. La date est celle du jour, le « premier jour » tombe toujours le lundi suivant */
+.widget{--sub:#5A5F73;--ev:rgba(36,51,255,.09);--hz:rgba(36,51,255,.085);--ac:var(--ultra,#2433FF);display:flex;gap:10px;width:100%;margin-bottom:26px;padding:12px 12px 12px 16px;border-radius:24px;background:var(--card);color:var(--txt);text-align:left;box-shadow:0 10px 28px -10px rgba(5,8,70,.45)}
+.cal-d{flex:none;width:62px;padding:3px 0 2px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;color:inherit;text-align:left}
+.cal-d small{font-size:13.5px;letter-spacing:-.01em;font-weight:600;line-height:1.3;color:var(--ac)}
+.cal-d b{font-size:50px;font-weight:400;line-height:1;letter-spacing:-.045em;margin:1px 0 0 -3px;font-variant-numeric:lining-nums}
+.cal-d img{width:42px;height:42px;margin-top:auto;border-radius:50%;object-fit:cover;background:#EEF0F6}
+.cal-e{flex:1;min-width:0;display:grid;gap:5px}
+.ev{position:relative;display:block;width:100%;padding:6px 10px 7px 15px;border-radius:9px;background:var(--ev);color:inherit;text-align:left;text-decoration:none;transition:transform .15s}
+.ev::before{content:"";position:absolute;left:6px;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--ac)}
+.ev:active{transform:scale(.97)}
+.ev b,.ev span{display:block}
+.ev b{font-size:14px;font-weight:600;line-height:1.28;letter-spacing:-.01em}
+.ev span{font-size:12.5px;line-height:1.3;color:var(--sub)}
+.ev.go{background:var(--ultra,#2433FF);color:#fff}.ev.go::before{background:#fff}.ev.go span{color:rgba(255,255,255,.86)}
+/* rendez-vous hachuré : dans Calendrier, une invitation qui attend une réponse */
+.ev.wait{background:repeating-linear-gradient(-45deg,var(--hz) 0 4px,transparent 4px 9px)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 12px}
 .app{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 .app .ai{width:62px;height:62px;border-radius:15px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .15s}
@@ -246,7 +257,7 @@ body.focus .box::after{opacity:.55}
 .chips.busy{opacity:.4;pointer-events:none}
 .chips .chip-cal{background:var(--blue);color:#fff;font-weight:600}
 .reco-link{display:block;text-decoration:none;margin-top:6px;font-weight:600;color:var(--blue);font-size:15px;text-align:left}
-.chips button{border:1.5px solid var(--blue);color:var(--blue);border-radius:20px;padding:0 14px;min-height:40px;font-size:15px;font-weight:500}
+.chips button{border:1.5px solid var(--blue);color:var(--blue);border-radius:20px;padding:0 13px;min-height:40px;font-size:15px;font-weight:500}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex:none}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 
@@ -432,7 +443,7 @@ body.focus .box::after{opacity:.55}
 @media(max-width:600px){.pvlink{display:none}}
 .ct-foot{margin:10px 6px 0;font-size:12px;line-height:1.4;text-align:center;color:var(--sub)}
 /* navigateurs récents : couleurs claires et sombres automatiques (les anciens gardent les couleurs claires ci-dessus) */
-@supports (color:light-dark(#000,#fff)){:root{--app:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--line:light-dark(#d8d8de,#38383a);--txt:light-dark(#111,#f5f5f7);--sub:light-dark(#6c6c72,#98989f)}}
+@supports (color:light-dark(#000,#fff)){.widget{--sub:light-dark(#5A5F73,#B4B7CC);--ev:light-dark(rgba(36,51,255,.09),rgba(141,150,255,.18));--hz:light-dark(rgba(36,51,255,.085),rgba(141,150,255,.12));--ac:light-dark(#2433FF,#8D96FF)}:root{--app:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--line:light-dark(#d8d8de,#38383a);--txt:light-dark(#111,#f5f5f7);--sub:light-dark(#6c6c72,#98989f)}}
 
 /* landing : mêmes boutons que la barre du mode focus, à largeur égale (l'icône prend la place du rembourrage au survol, la largeur ne bouge pas) */
 .side .cta .btn{min-height:50px;padding:0 32px;font-size:16px;border-radius:999px;box-shadow:0 8px 24px -14px rgba(40,55,100,.35);transition:padding .35s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s}
@@ -579,11 +590,14 @@ body.focus .bgsym{opacity:1;transform:none;transition:opacity 1.2s ease .3s,tran
   </section>
 
   <section id="home" class="pre" inert aria-label="Écran d'accueil">
-   <button class="widget" data-open="contact">
-    <div class="w1">Disponible immédiatement</div>
-    <div class="w2">Loris Boisnier<br>Marketing digital &amp; communication</div>
-    <div class="w3">SEO · Refonte web · Certifié Google Analytics &amp; Google Ads</div>
-   </button>
+   <div class="widget" role="group" aria-label="Calendrier">
+    <button class="cal-d" data-open="contact"><small id="wDay">samedi</small><b id="wNum">2</b><img id="wMe" alt="" width="42" height="42"></button>
+    <div class="cal-e">
+     <button class="ev" data-open="contact"><b>Loris Boisnier est disponible</b><span>Marketing digital &amp; communication</span></button>
+     <a class="ev go" id="wCal" target="_blank" rel="noopener"><b>Notre échange de 15&nbsp;min</b><span>Choisissez votre créneau</span></a>
+     <button class="ev wait" data-open="contact"><b>Premier jour chez vous&nbsp;?</b><span id="wMon">lundi, 9:00</span></button>
+    </div>
+   </div>
    <div class="grid" id="grid"></div>
    <div class="pg"></div>
    <div class="dock" id="dock"></div>
@@ -648,7 +662,7 @@ const telHref = "tel:" + CONFIG.tel.replace(/\s/g, "");
 const mail = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("J'ai trouvé ton téléphone — parlons d'un poste");
 
 ["#sideCv", "#lockCv", "#fCv", "#zdl"].forEach(s => $(s).href = CONFIG.cv);
-$("#sideCal").href = CONFIG.calendly; $("#fCal").href = CONFIG.calendly;
+$("#sideCal").href = CONFIG.calendly; $("#fCal").href = CONFIG.calendly; $("#wCal").href = CONFIG.calendly;
 
 /* sizing */
 let focusOn = false;
@@ -712,6 +726,10 @@ const tick = () => {
   const d = new Date(), t = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
   $("#sTime").textContent = t; $("#lTime").textContent = t;
   $("#lDate").textContent = d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  /* widget Calendrier : aujourd'hui, puis le prochain lundi */
+  const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + ((8 - d.getDay()) % 7 || 7));
+  $("#wDay").textContent = d.toLocaleDateString("fr-FR", { weekday: "long" }); $("#wNum").textContent = d.getDate();
+  $("#wMon").textContent = m.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + ", 9:00";
 };
 tick(); setInterval(tick, 15000);
 
@@ -762,32 +780,34 @@ V.messages = () => ({
 });
 /* conversation Loris : questions au choix */
 const TOPICS = {
-  parcours: { q: "Ton parcours ?", a: [
-    "19 mois chez Reverto, du stage au CDD en passant par l'alternance : participation à la refonte du site, SEO, emailing et marketing automation, puis pilotage du site européen.",
-    "Et avant ça, j'ai attrapé le virus du marketing en faisant grandir une page Instagram jusqu'à 100 000 abonnés, entre 2020 et 2022."] },
-  cherche: { q: "Tu cherches quoi ?", a: [
-    "Un CDI ou un CDD en marketing digital, communication ou traffic management.",
-    "Disponible immédiatement, à Lyon et ses alentours de préférence, mais ouvert aux propositions ailleurs en France et à l'international."] },
-  pourquoi: { q: "Tes points forts ?", a: [
-    "Je sais écrire et je gère la technique qui va avec : je produis le contenu, je le publie et je règle ce qui coince.",
-    { reco: true }] }
+  parcours: { q: "Votre parcours ?", a: [
+    "Je suis arrivé chez Reverto en stage, pour participer à la refonte du site. Un an et demi plus tard, je pilotais le déploiement de sa version européenne.",
+    "En plus de ça, je me suis occupé du SEO, des contenus et de l'emailing.",
+    { in: "En 2026, j'ai accompagné un studio de jeux vidéo en mission ponctuelle, puis passé cinq certifications en marketing digital et en IA. Le reste est dans mon CV.", open: "files", label: "Ouvrir mon CV" }] },
+  pourquoi: { q: "Vos points forts ?", a: [
+    "Je prends un sujet en main et je le mène jusqu'au bout. Et quand il est utile aux gens, encore plus.",
+    { reco: true }] },
+  cherche: { q: "Vous cherchez quoi ?", a: [
+    "Un CDI ou un CDD en marketing digital ou en communication. Je suis disponible tout de suite.",
+    "À Lyon et aux alentours de préférence, mais je suis mobile : ouvert à d'autres villes ou à l'international."] }
 };
 const CONVO = [
-  { in: "Hello ! Moi c'est Loris, je travaille dans le marketing digital et la communication. Qu'est-ce que tu veux savoir ?" }
+  { in: "Hello ! Moi c'est Loris, je travaille dans le marketing digital et la communication. Qu'est-ce que vous voulez savoir ?" }
 ];
 const asked = new Set();
 const KPIS = `<div class="kpis"><div><b>19</b>mois chez Reverto</div><div><b>2</b>sites livrés</div><div><b>2</b>certifications Google</div></div>`;
 const bubble = m => m.out ? `<div class="bub out">${esc(m.out)}</div>`
   : m.kp ? `<div class="bub in kp">${KPIS}</div>`
-  : m.cal ? `<div class="bub in">Avec plaisir ! Choisis le créneau de 15 min qui t'arrange :<a class="reco-link" href="${esc(CONFIG.calendly)}" target="_blank" rel="noopener">Réserver sur Calendly ›</a></div>`
-  : m.cv ? `<div class="bub in">Bien sûr ! Il est rangé dans mes fichiers :<button class="reco-link" data-open="files">Ouvrir mon CV ›</button></div>`
-  : m.reco ? `<div class="bub in">C'est aussi ce que dit mon ancienne DG. Son message est là :<button class="reco-link" data-thread="0">Lire la recommandation de Nathalie ›</button></div>`
+  : m.cal ? `<div class="bub in">Avec plaisir ! Choisissez le créneau de 15 min qui vous arrange :<a class="reco-link" href="${esc(CONFIG.calendly)}" target="_blank" rel="noopener">Réserver sur Calendly ›</a></div>`
+  : m.reco ? `<div class="bub in">Mon ancienne responsable, aujourd'hui DG de Reverto, en parle mieux que moi :<button class="reco-link" data-thread="0">Lire la recommandation de Nathalie ›</button></div>`
+  : m.open ? `<div class="bub in">${esc(m.in)}<button class="reco-link" data-open="${m.open}">${m.label} ›</button></div>`
   : `<div class="bub in">${esc(m.in)}</div>`;
+const ASK_ORDER = ["parcours", "cherche", "pourquoi"];
 const drawChips = () => {
   const c = $("#chips"); if (!c) return;
-  c.innerHTML = Object.entries(TOPICS).filter(([k]) => !asked.has(k)).map(([k, t]) => `<button data-ask="${k}">${t.q}</button>`).join("")
-    + (asked.has("cal") ? "" : `<button class="chip-cal" data-ask="cal">On s'appelle ?</button>`)
-    + (asked.has("cv") ? "" : `<button data-ask="cv">Je peux voir ton CV ?</button>`);
+  /* toutes les questions restantes, puis l'appel */
+  c.innerHTML = ASK_ORDER.filter(k => !asked.has(k)).map(k => `<button data-ask="${k}">${TOPICS[k].q}</button>`).join("")
+    + (asked.has("cal") ? "" : `<button class="chip-cal" data-ask="cal">On s'appelle ?</button>`);
 };
 let talking = false;
 const say = async (msgs) => {
@@ -803,12 +823,11 @@ const say = async (msgs) => {
 };
 const ask = (k) => {
   if (talking || !$("#th")) return;
-  const q = k === "cv" ? "Je peux voir ton CV ?" : k === "cal" ? "On s'appelle ?" : TOPICS[k].q;
+  const q = k === "cal" ? "On s'appelle ?" : TOPICS[k].q;
   CONVO.push({ out: q }); $("#th").insertAdjacentHTML("beforeend", bubble({ out: q }));
   track("chat_question", { question: k });
   if (TOPICS[k]) { asked.add(k); return say(TOPICS[k].a.map(x => typeof x === "string" ? { in: x } : x)); }
   asked.add(k);
-  if (k === "cv") return say([{ cv: true }]);
   if (k === "cal") return say([{ cal: true }]);
 };
 V.thread = id => {
@@ -833,7 +852,7 @@ const SITES = [
   { id: "fr", url: "https://reverto.fr", host: "reverto.fr", titre: "Reverto · Les émotions au service de la prévention",
     k: "Stage · janv.–avr. 2024", role: "Assistant marketing digital", t: "Refonte de reverto.fr",
     p: "J'ai participé à la refonte du site d'une entreprise B2B qui forme à la prévention des risques psychosociaux grâce à la réalité virtuelle.",
-    x: ["Restructuration des pages", "Mise à jour des contenus", "Expérience utilisateur", "WordPress"], top: ["Restructuration des pages", "Mise à jour des contenus", "Expérience utilisateur"], tag: "Stage · 2024", court: "Participation à la refonte du site d'une entreprise B2B qui forme à la prévention grâce à la réalité virtuelle." },
+    x: ["Restructuration des pages", "Mise à jour des contenus", "WordPress"], top: ["Restructuration des pages", "Mise à jour des contenus"], tag: "Stage · 2024", court: "Participation à la refonte du site d'une entreprise B2B qui forme à la prévention grâce à la réalité virtuelle." },
   { id: "en", url: "https://reverto.fr/en/", host: "reverto.fr/en", titre: "Reverto · Step Into Their Shoes",
     k: "CDD · juil.–août 2025", role: "Chargé de marketing digital", t: "Lancement du site européen",
     p: "J'ai piloté la création de la version anglaise du site, pour accompagner le développement de Reverto en Europe.",
@@ -866,7 +885,7 @@ V.site = id => { const f = SITES.find(x => x.id === id); return {
   <div class="chips2">${f.x.map(c => `<span>${c}</span>`).join("")}</div>
   <a class="btn pri go" href="${f.url}" target="_blank" rel="noopener">Voir le site en ligne</a></article>`
 }; };
-const ME = "img/loris.webp?v=202612232219"; $("#sideMe").src = ME; 
+const ME = "img/loris.webp?v=202612232219"; $("#sideMe").src = ME; $("#wMe").src = ME; 
 const PHC = {"buddha": "#5d90a1", "peak": "#457cb9", "malaysia": "#629dd9", "shibuya": "#9e6960", "seoul": "#5075ae", "fuji": "#5055ae", "marathon": "#976599"};
 const GLOW = { lock: "#2433FF", home: "#2433FF", messages: "#79d495", thread: "#79d495", safari: "#5b5ee0", photos: "#e3a065", wallet: "#f0a040", files: "#6aa6ff", contact: "#a4aec4", cv: "#e6eaf4" };
 const setGlow = c => { const g = document.getElementById("glow"); if (g && c) g.style.backgroundColor = c; };
@@ -1062,7 +1081,7 @@ document.addEventListener("click", e => { if (e.target.closest("[data-privacy]")
 document.addEventListener("click", e => {
   const a = e.target.closest("a[href]"); if (!a) return; const h = a.getAttribute("href");
   /* bouton d'origine, en clair pour les rapports GA4 */
-  const from = { sideCal: "landing", sideCv: "landing", fCal: "barre du haut", fCv: "barre du haut", lockCv: "écran verrouillé", zdl: "CV agrandi" }[a.id]
+  const from = { sideCal: "landing", sideCv: "landing", fCal: "barre du haut", wCal: "widget", fCv: "barre du haut", lockCv: "écran verrouillé", zdl: "CV agrandi" }[a.id]
     || (a.closest(".bub") ? "conversation" : a.classList.contains("ct-cal") ? "app Contact" : h === CONFIG.cv ? "fichiers" : "autre");
   if (h === CONFIG.calendly) track("calendly_click", { from });
   else if (h === CONFIG.cv) track("cv_download", { from });
@@ -1204,10 +1223,10 @@ const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("
    jamais vers une app déjà visitée, une à la fois. */
 let t0 = 0, lastHome = 0, lastBanner = 0;
 const NOTIFS = [
-  { id: "hook",  a: "messages", thr: "loris", h: "Loris",    p: "Hello ! Tu veux savoir qui je suis ? Pose-moi une question.", when: s => s >= 4 },
+  { id: "hook",  a: "messages", thr: "loris", h: "Loris",    p: "Hello ! Vous voulez savoir qui je suis ? Posez-moi une question.", when: s => s >= 4 },
   { id: "cv",    a: "files",   h: "Fichiers",  p: "CV-Boisnier-Loris.pdf est prêt : téléchargement en un clic.", when: s => s >= 12 || closed >= 1 },
   { id: "reco",  a: "messages", thr: "0", h: "Nathalie · DG Reverto", p: "« Je recommande donc Loris sans hésitation pour tout poste en marketing digital… »", skip: "reco", when: s => RECOS.length && s >= 20 },
-  { id: "proof", a: "safari",  h: "Safari",    p: "Tu as vu les compétences, voici les preuves : reverto.fr et le site européen.", when: s => seen.has("messages") || s >= 28 },
+  { id: "proof", a: "safari",  h: "Safari",    p: "Vous avez vu les compétences, voici les preuves : reverto.fr et le site européen.", when: s => seen.has("messages") || s >= 28 },
   { id: "cert",  a: "wallet",  h: "Cartes",    p: `${CONFIG.certs.length} certifications : Google, HubSpot et Claude. Vérifiables en un clic.`, when: s => s >= 36 },
   { id: "perso", a: "photos",  h: "Souvenirs", p: "Marathon de Lyon, octobre 2026 : finisher.", when: s => s >= 44 },
   /* relance finale, toujours en dernier : seulement quand toutes les autres sont parties (ou annulées)
