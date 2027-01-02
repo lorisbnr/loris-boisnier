@@ -1254,7 +1254,7 @@ const open = (k, arg) => {
   track("screen_view_app", { app: k === "thread" ? "conversation_" + arg : k });
   if (APPS[k]) seen.add(k); if (k === "thread" || k === "album") seen.add(k === "thread" ? "messages" : "photos");
   cur = k; render(V[k](arg)); if (k === "thread" && arg === "loris") drawChips(); if (k === "files") showCv(); setGlow(GLOW[k] || GLOW[{ album: "photos", site: "safari" }[k]]);
-  home.classList.add("behind"); statusDark(true); if (k === "safari") webLoad();
+  home.classList.add("behind"); statusDark(true); if (k === "safari") webLoad(); if (k === "wallet") photoDot();
   if (k === "thread" && arg === "loris") setTimeout(() => { const t = $("#th"); if (t) body.scrollTo({ top: body.scrollHeight, behavior: "smooth" }); }, 4100);
 };
 const webLoad = () => {
@@ -1276,7 +1276,7 @@ const NOTIFS = [
   { id: "hook",  a: "messages", thr: "loris", h: "Loris",    p: "Hello ! Vous voulez savoir qui je suis ? Posez-moi une question.", when: s => s >= 1.5 },
   { id: "proof", a: "safari",  h: "Safari",    p: "Le site européen que j'ai piloté, et la refonte à laquelle j'ai participé.", when: s => seen.has("messages") || s >= 12 },
   { id: "reco",  a: "messages", thr: "0", h: "Nathalie · DG Reverto", p: "« Je recommande donc Loris sans hésitation pour tout poste en marketing digital… »", skip: "reco", when: s => RECOS.length && s >= 20 },
-  { id: "cert",  a: "wallet",  h: "Cartes",    p: `${CONFIG.certs.length} certifications : Google, HubSpot et Claude. Vérifiables en un clic.`, when: s => s >= 28 },   // pose aussi la pastille de Photos (photoDot)
+  { id: "cert",  a: "wallet",  h: "Cartes",    p: `${CONFIG.certs.length} certifications : Google, HubSpot et Claude. Vérifiables en un clic.`, when: s => s >= 28 },
   { id: "cv",    a: "files",   h: "Fichiers",  p: "CV-Boisnier-Loris.pdf est prêt : téléchargement en un clic.", when: s => s >= 36 },
   /* relance finale, toujours en dernier : seulement quand toutes les autres sont parties (ou annulées)
      et que le visiteur a ouvert au moins 2 apps « preuves ». Part même si Contact a déjà été ouvert ou un contact cliqué */
@@ -1290,12 +1290,12 @@ const done = new Set();
 /* une seule invitation « en attente » à la fois : la suivante attend que le visiteur ouvre l'app de la précédente,
    ou au plus 15 s, pour que le parcours ne se bloque jamais */
 const WAIT_MAX = 15000;
-/* Photos : une simple pastille, sans bannière, posée en même temps que la notif Cartes (ou si Cartes a déjà été ouverte).
-   Elle ne retarde jamais la relance Contact */
+/* Photos : une simple pastille, sans bannière, posée pendant que le visiteur est dans Cartes (une fois l'app affichée en entier) :
+   il la découvre en revenant à l'accueil. Elle ne retarde jamais la relance Contact */
 let photoDone = false;
 const photoDot = () => {
-  if (photoDone || !done.has("cert")) return; photoDone = true;
-  if (!seen.has("photos")) { badges.photos = 1; drawHome(); }
+  if (photoDone) return; photoDone = true;
+  setTimeout(() => { if (!seen.has("photos")) { badges.photos = 1; drawHome(); } }, 600);
 };
 let bt, pending = null;
 const hideBanner = () => { $("#banner").classList.remove("show"); clearTimeout(bt); };
@@ -1317,7 +1317,6 @@ const pump = () => {
   const n = NOTIFS.find(n => !done.has(n.id) && !seen.has(n.skip || n.a) && ready(n));
   NOTIFS.forEach(x => { if (!done.has(x.id) && seen.has(x.skip || x.a)) done.add(x.id); });
   if (n) banner(n);
-  photoDot();
 };
 setInterval(pump, 500);
 /* balayer la notification vers le haut pour la fermer */
