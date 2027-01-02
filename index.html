@@ -1271,7 +1271,7 @@ const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("
    jamais vers une app déjà visitée, une à la fois. */
 let t0 = 0, lastHome = 0, lastBanner = 0;
 const NOTIFS = [
-  { id: "hook",  a: "messages", thr: "loris", h: "Loris",    p: "Hello ! Vous voulez savoir qui je suis ? Posez-moi une question.", when: s => s >= 2.5 },
+  { id: "hook",  a: "messages", thr: "loris", h: "Loris",    p: "Hello ! Vous voulez savoir qui je suis ? Posez-moi une question.", when: s => s >= 2 },
   { id: "cv",    a: "files",   h: "Fichiers",  p: "CV-Boisnier-Loris.pdf est prêt : téléchargement en un clic.", when: s => s >= 12 || closed >= 1 },
   { id: "reco",  a: "messages", thr: "0", h: "Nathalie · DG Reverto", p: "« Je recommande donc Loris sans hésitation pour tout poste en marketing digital… »", skip: "reco", when: s => RECOS.length && s >= 20 },
   { id: "proof", a: "safari",  h: "Safari",    p: "Vous avez vu les compétences, voici les preuves : reverto.fr et le site européen.", when: s => seen.has("messages") || s >= 28 },
@@ -1322,7 +1322,7 @@ let unlocked = false, y0 = null, dy = 0;
 const unlock = () => {
   if (unlocked) return; unlocked = true; home.inert = false; lock.inert = true;
   lock.style.transform = ""; lock.classList.add("gone"); screen.classList.add("on"); setTimeout(() => setFocus(true), 250); if (innerWidth > 900) hPush("home"); gaAsk(); vpage("/iphone", "Écran d'accueil"); setGlow(GLOW.home); $("#homebar").hidden = false; home.classList.remove("pre");
-  t0 = Date.now(); setTimeout(pump, 2505);   // première notif pile à 2,5 s (sinon elle attend le prochain passage de pump)
+  t0 = Date.now(); setTimeout(pump, 2005);   // première notif pile à 2 s (sinon elle attend le prochain passage de pump)
 };
 lock.addEventListener("pointerdown", e => { if (e.target.closest("a")) return; y0 = e.clientY; dy = 0; lock.style.transition = "none"; });
 addEventListener("pointermove", e => { if (y0 === null) return; dy = Math.min(0, e.clientY - y0); lock.style.transform = `translateY(${dy}px)`; });
