@@ -513,6 +513,47 @@ body.focus .bgsym{opacity:1;transform:none;transition:opacity 1.2s ease .3s,tran
 @media(max-width:900px){.bgsym{display:none}}
 @media(min-width:901px){body.focus .screen.on .wsym{transform:translate(var(--ax,0),var(--ay,0)) scale(var(--ak,1))}}
 @media(max-width:600px){.brand{display:none}}
+/* Safari : chaque projet est une affiche, comme le widget d'accueil. Recto : ce que Loris a fait, en un mot géant, et le site en situation.
+   Verso : son rôle. Le bouton qui retourne la carte est au même endroit des deux côtés */
+.flips{display:grid;gap:18px;container-type:inline-size}
+.flip{perspective:1400px;--pa:#fff;--pi:#0B0C14;--pk:var(--ultra,#2433FF);--ps:#5A5F73}
+.flip.blue,.flip:not(.blue) .verso{--pa:var(--ultra,#2433FF);--pi:#fff;--pk:#fff;--ps:rgba(255,255,255,.8)}
+.flip.blue .verso{--pa:#fff;--pi:#0B0C14;--pk:var(--ultra,#2433FF);--ps:#5A5F73}
+.webpage .face{border-radius:30px;background:var(--pa);color:var(--pi);font-family:Sora,Inter,system-ui,sans-serif}
+.fc::before{padding-top:118%}
+.webpage .front{display:block;text-align:left}
+.p-t,.p-go{position:absolute;top:20px;line-height:26px;white-space:nowrap}
+.p-t{left:21px;font-size:19px;font-weight:300;letter-spacing:-.035em}
+.p-go{right:21px;display:flex;align-items:center;gap:5px;font-size:14.5px;font-weight:600;letter-spacing:-.02em;color:var(--pk)}
+.p-go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.p-big{position:absolute;top:calc(45px + .5cqw);font-weight:700;line-height:1.1;letter-spacing:-.062em;white-space:nowrap;color:var(--pk)}
+.p-web{position:absolute;left:21px;right:-14cqw;height:66cqw;bottom:-4px;border-radius:14px 0 0 0;overflow:hidden;background:#0E0F12;box-shadow:0 0 0 1px rgba(11,12,20,.1),0 18px 44px -10px rgba(11,12,20,.45)}
+.p-web i{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#E9EBF2;font:500 11.5px Inter,sans-serif;color:#5A5F73}
+.p-web i::before{content:"";width:8px;height:8px;margin-right:30px;border-radius:50%;background:#C3C8D6;box-shadow:14px 0 #C3C8D6,28px 0 #C3C8D6}
+.p-web img{display:block;width:100%;height:calc(100% - 30px);object-fit:cover;object-position:100% 50%}
+.p-ph{position:absolute;width:47cqw;height:94cqw;border-radius:8.6cqw;border:1.5cqw solid #0B0C14;background:#0B0C14;overflow:hidden;box-shadow:0 20px 44px -12px rgba(5,8,70,.75)}
+.p-ph img{display:block;width:100%;border-radius:7cqw;transform:translateY(-12.9%)}
+.p-ph.a{left:21px;bottom:-25cqw}.p-ph.b{right:21px;bottom:-33cqw}
+.webpage .verso{display:flex;flex-direction:column;padding:20px 21px 21px}
+.webpage .verso h3{margin:0;padding-right:84px;font-size:22px;font-weight:700;line-height:26px;letter-spacing:-.045em}
+.webpage .verso .k{margin-top:5px;font-size:13.5px;font-weight:300;line-height:1.4;color:var(--ps)}
+.webpage .verso p{margin:14px 0 0;font-size:14.5px;font-weight:300;line-height:1.5;letter-spacing:-.01em;color:var(--pi)}
+.p-l{list-style:none;margin:16px 0 18px;padding:0}.p-l li{padding:9px 0;border-top:1px solid color-mix(in srgb,var(--pi) 18%,transparent);font-size:16.5px;font-weight:600;line-height:1.3;letter-spacing:-.03em}
+.p-site{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:auto;min-height:46px;border-radius:23px;background:var(--pk);color:var(--pa);font-size:15px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.p-site svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.webpage .verso .p-go{padding:9px 0 9px 12px;top:11px}
+/* page aux couleurs de Loris, plus celles de Reverto. Fond et textes des autres apps : noir en mode sombre, clair en mode clair */
+.webpage{--card:inherit;--txt:inherit;--sub:inherit;background:var(--app);font-family:Sora,Inter,system-ui,sans-serif}
+.wh .w-logo{display:flex;align-items:center;gap:8px;margin-bottom:26px;font-size:15.5px;font-weight:300;line-height:1;letter-spacing:-.02em}.w-logo b{font-weight:700}.w-logo svg{width:auto;height:21px;aspect-ratio:99.28/100;fill:var(--lg)}
+.wh h1{font-size:36px;font-weight:300;letter-spacing:-.06em;margin-left:-2px}.wh h1 b{font-weight:700}
+.wh p{margin:9px 0 24px;font-size:14.5px;font-weight:300;line-height:1.45;letter-spacing:-.02em;color:var(--sub);text-wrap:balance}
+.webpage .face{box-shadow:0 0 0 1px rgba(11,12,20,.04),0 18px 40px -22px rgba(5,8,70,.35)}
+.wf{color:var(--sub);font-weight:300}
+#app.web{--lg:var(--ultra,#2433FF);--bg2:rgba(255,255,255,.76);--ln:rgba(11,12,20,.1);background:var(--app)}#app.web::before{background:linear-gradient(var(--app) 55%,transparent)}
+.screen:has(#app.web) .status,.screen:has(#app.web) .homebar{color:var(--txt)}
+.sbar{background:var(--bg2);box-shadow:0 10px 28px -8px rgba(5,8,70,.28),inset 0 0 0 .5px var(--ln);color:var(--txt)}.sb-i svg{stroke:currentColor}.sb-url svg{fill:currentColor}.prog{background:var(--ultra,#2433FF)}
+@supports (color:light-dark(#000,#fff)){#app.web{--lg:light-dark(#2433FF,#fff);--bg2:light-dark(rgba(255,255,255,.76),rgba(44,44,48,.74));--ln:light-dark(rgba(11,12,20,.1),rgba(255,255,255,.16))}}
+@container(max-width:300px){.p-t{font-size:16px}.p-go{font-size:13px}.webpage .verso h3{font-size:19px}.p-l li{font-size:15px;padding:7px 0}}
 @media(prefers-reduced-motion:reduce){.brand,.wsym,.bgsym,.box::before,.box::after{transition:none!important}}
 
 /* CV agrandi sur ordinateur et tablette : la visionneuse couvre toute la fenêtre, pas seulement le téléphone */
@@ -835,34 +876,37 @@ V.thread = id => {
 };
 
 const SHOTS = {fr_d:"img/sites/fr_d.webp?v=202612232219",fr_m:"img/sites/fr_m.webp?v=202612232219",en_d:"img/sites/en_d.webp?v=202612232219",en_m:"img/sites/en_m.webp?v=202612232219"};
+const P_TURN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.2v3h-3"/></svg>';
 const SITES = [
-  { id: "fr", url: "https://reverto.fr", host: "reverto.fr", titre: "Reverto · Les émotions au service de la prévention",
-    k: "Stage · janv.–avr. 2024", role: "Assistant marketing digital", t: "Refonte de reverto.fr",
-    p: "J'ai participé à la refonte du site d'une entreprise B2B qui forme à la prévention des risques psychosociaux grâce à la réalité virtuelle.",
-    x: ["Restructuration des pages", "Mise à jour des contenus", "WordPress"], top: ["Restructuration des pages", "Mise à jour des contenus"], tag: "Stage · 2024", court: "Participation à la refonte du site d'une entreprise B2B qui forme à la prévention grâce à la réalité virtuelle." },
   { id: "en", url: "https://reverto.fr/en/", host: "reverto.fr/en", titre: "Reverto · Step Into Their Shoes",
-    k: "CDD · juil.–août 2025", role: "Chargé de marketing digital", t: "Lancement du site européen",
+    fin: "J'ai piloté le site", mot: "européen", fs: 19.74, lx: "5.55cqw", quand: "CDD, juillet et août 2025", k: "CDD · juil.–août 2025", role: "Chargé de marketing digital", t: "Lancement du site européen",
     p: "J'ai piloté la création de la version anglaise du site, pour accompagner le développement de Reverto en Europe.",
-    x: ["Coordination du projet", "Suivi de la traduction", "Cohérence FR / EN", "Planning de déploiement"], top: ["Suivi de la traduction", "Cohérence FR / EN", "Planning de déploiement"], tag: "CDD · 2025", court: "Pilotage de la création de la version anglaise du site, pour accompagner le développement de Reverto en Europe.", split: true }
+    x: ["Coordination du projet", "Suivi de la traduction", "Cohérence FR / EN", "Planning de déploiement"], top: ["Suivi de la traduction", "Cohérence FR / EN", "Planning de déploiement"], tag: "CDD · 2025", court: "Pilotage de la création de la version anglaise du site, pour accompagner le développement de Reverto en Europe.", split: true },
+  { id: "fr", url: "https://reverto.fr", host: "reverto.fr", titre: "Reverto · Les émotions au service de la prévention",
+    fin: "J'ai participé à la", mot: "refonte", fs: 26.25, lx: "4.52cqw", quand: "Stage, janvier à avril 2024", k: "Stage · janv.–avr. 2024", role: "Assistant marketing digital", t: "Refonte de reverto.fr",
+    p: "J'ai participé à la refonte du site d'une entreprise B2B qui forme à la prévention des risques psychosociaux grâce à la réalité virtuelle.",
+    x: ["Restructuration des pages", "Mise à jour des contenus", "WordPress"], top: ["Restructuration des pages", "Mise à jour des contenus", "WordPress"], tag: "Stage · 2024", court: "Participation à la refonte du site d'une entreprise B2B qui forme à la prévention grâce à la réalité virtuelle." }
 ];
 const urlBar = (txt, lock) => `<div class="url">${lock ? '<svg viewBox="0 0 12 12"><path d="M3 5V3.5a3 3 0 016 0V5h.5a1 1 0 011 1v5a1 1 0 01-1 1h-7a1 1 0 01-1-1V6a1 1 0 011-1zm1.5 0h3V3.5a1.5 1.5 0 00-3 0z"/></svg>' : '<svg viewBox="0 0 12 12"><path d="M5 1.5a3.5 3.5 0 012.8 5.6l2.6 2.6-.9.9-2.6-2.6A3.5 3.5 0 115 1.5zm0 1.2a2.3 2.3 0 100 4.6 2.3 2.3 0 000-4.6z"/></svg>'}${txt}</div>`;
 V.safari = () => ({
   cls: "web", bar: "",
-  html: `<div class="webpage"><header class="wh"><small>Portfolio · Loris Boisnier</small><h1>Mes réalisations</h1><p>Deux sites sur lesquels j'ai travaillé chez Reverto.</p></header>
-  <div class="flips">${SITES.map(f => `<div class="flip"><div class="fc">
-    <button class="face front" data-flip aria-label="Voir le détail : ${f.t}">
-      <span class="fimg">${f.split
-        ? `<span class="split"><img src="${SHOTS.fr_m}" alt="Version française"><img src="${SHOTS.en_m}" alt="Version anglaise"><em><b>FR</b> → <b>EN</b></em></span>`
-        : `<img src="${SHOTS[f.id + "_d"]}" alt="Page d'accueil de ${f.host}">`}<i class="ftag">${f.tag}</i></span>
-      <span class="ftxt"><b>${f.t}</b><small>${f.host}</small><span class="fmore">Voir le détail ↻</span></span>
+  html: `<div class="webpage"><header class="wh"><div class="w-logo" role="img" aria-label="Loris Boisnier"><svg viewBox="0 0 99.28 100" aria-hidden="true"><use href="#lb-sym"/></svg><span><b>loris</b>boisnier</span></div><h1>Mes <b>réalisations</b></h1><p>Deux sites sur lesquels j'ai travaillé chez Reverto.</p></header>
+  <div class="flips">${SITES.map(f => `<div class="flip${f.split ? " blue" : ""}"><div class="fc">
+    <button class="face front" data-flip aria-label="${f.fin} ${f.mot}. Voir mon rôle">
+      <span class="p-t">${f.fin}</span><span class="p-go">Mon rôle${P_TURN}</span>
+      <span class="p-big" style="font-size:${f.fs}cqw;left:${f.lx}">${f.mot}</span>
+      ${f.split
+        ? `<span class="p-ph a"><img src="${SHOTS.fr_m}" alt="Version française du site"></span><span class="p-ph b"><img src="${SHOTS.en_m}" alt="Version anglaise du site"></span>`
+        : `<span class="p-web"><i>${f.host}</i><img src="${SHOTS[f.id + "_d"]}" alt="Page d'accueil de ${f.host}"></span>`}
     </button>
     <div class="face verso">
-      <div class="k">${f.role} · ${f.k}</div><h3>${f.t}</h3><p>${f.court}</p>
-      <div class="chips2">${f.top.map(c => `<span>${c}</span>`).join("")}</div>
-      <div class="bk"><a class="btn pri" href="${f.url}" target="_blank" rel="noopener">Voir le site en ligne</a><button class="fback" data-flip>↻ Retour</button></div>
+      <button class="p-go" data-flip aria-label="Retourner la carte">Retour${P_TURN}</button>
+      <h3>${f.t}</h3><div class="k">${f.role}<br>${f.quand}</div><p>${f.court}</p>
+      <ul class="p-l">${f.top.map(c => `<li>${c}</li>`).join("")}</ul>
+      <a class="p-site" href="${f.url}" target="_blank" rel="noopener">Voir ${f.host}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5h7.5V11M12.2 3.8 3.5 12.5"/></svg></a>
     </div>
   </div></div>`).join("")}</div>
-  <footer class="wf">© 2026 Loris Boisnier</footer></div>`
+  <footer class="wf">© 2027 Loris Boisnier</footer></div>`
 });
 V.site = id => { const f = SITES.find(x => x.id === id); return {
   cls: "saf", bar: backBtn("Onglets", "safari") + urlBar(f.host, true) + `<span class="r" style="width:40px"></span>`,
