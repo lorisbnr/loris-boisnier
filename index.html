@@ -177,22 +177,18 @@ body.focus .box::after{opacity:.55}
 #home{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;padding:calc(66px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s}
 #home.pre{transform:scale(1.12);opacity:0}
 #home.behind{transform:scale(.92);filter:blur(4px);opacity:.6}
-/* widget d'accueil : Calendrier iOS, format moyen. La date est celle du jour, le « premier jour » tombe toujours le lundi suivant */
-.widget{--sub:#5A5F73;--ev:rgba(36,51,255,.09);--hz:rgba(36,51,255,.085);--ac:var(--ultra,#2433FF);display:flex;gap:10px;width:100%;margin-bottom:26px;padding:12px 12px 12px 16px;border-radius:24px;background:var(--card);color:var(--txt);text-align:left;box-shadow:0 10px 28px -10px rgba(5,8,70,.45)}
-.cal-d{flex:none;width:62px;padding:3px 0 2px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;color:inherit;text-align:left}
-.cal-d small{font-size:13.5px;letter-spacing:-.01em;font-weight:600;line-height:1.3;color:var(--ac)}
-.cal-d b{font-size:50px;font-weight:400;line-height:1;letter-spacing:-.045em;margin:1px 0 0 -3px;font-variant-numeric:lining-nums}
-.cal-d img{width:42px;height:42px;margin-top:auto;border-radius:50%;object-fit:cover;background:#EEF0F6}
-.cal-e{flex:1;min-width:0;display:grid;gap:5px}
-.ev{position:relative;display:block;width:100%;padding:6px 10px 7px 15px;border-radius:9px;background:var(--ev);color:inherit;text-align:left;text-decoration:none;transition:transform .15s}
-.ev::before{content:"";position:absolute;left:6px;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--ac)}
-.ev:active{transform:scale(.97)}
-.ev b,.ev span{display:block}
-.ev b{font-size:14px;font-weight:600;line-height:1.28;letter-spacing:-.01em}
-.ev span{font-size:12.5px;line-height:1.3;color:var(--sub)}
-.ev.go{background:var(--ultra,#2433FF);color:#fff}.ev.go::before{background:#fff}.ev.go span{color:rgba(255,255,255,.86)}
-/* rendez-vous hachuré : dans Calendrier, une invitation qui attend une réponse */
-.ev.wait{background:repeating-linear-gradient(-45deg,var(--hz) 0 4px,transparent 4px 9px)}
+/* widget d'accueil : une affiche. « lundi ? » en très grand, coupé par le bas du cadre, calé sur les bords du texte. Un seul lien, vers Calendly */
+.widget{position:relative;display:block;width:100%;height:calc(21.4cqw + 72px);overflow:hidden;margin:0 0 28px;border-radius:30px;background:#fff;box-shadow:0 18px 40px -16px rgba(5,8,70,.6);font-family:Sora,Inter,system-ui,sans-serif;color:#0B0C14;text-align:left;text-decoration:none;transition:transform .18s}
+.wbox{container-type:inline-size;width:100%}
+.widget:active{transform:scale(.98)}
+.w-t,.w-go{position:absolute;top:19px;line-height:26px;white-space:nowrap}
+.w-t{left:21px;font-size:19px;font-weight:300;letter-spacing:-.035em}
+.w-go{right:21px;font-size:15.5px;font-weight:600;letter-spacing:-.02em;color:var(--ultra,#2433FF)}
+.w-go{display:flex;align-items:center;gap:5px}.w-go svg{width:14px;height:14px;margin-right:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.w-big{position:absolute;left:5.82cqw;bottom:-5.35cqw;font-size:29.25cqw;font-weight:700;line-height:1;letter-spacing:-.062em;white-space:nowrap;color:var(--ultra,#2433FF)}
+@media(max-width:359px){.w-t,.w-go{top:16px}.w-t{left:17px;font-size:15px}.w-go{right:17px;font-size:13px;gap:4px}.w-go svg{width:12px;height:12px}}
+/* vrai téléphone : ni heure ni encoche à éviter, même marge en haut que sur les côtés */
+@media(max-width:600px){#home{padding-top:calc(22px + env(safe-area-inset-top))}}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 12px}
 .app{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 .app .ai{width:62px;height:62px;border-radius:15px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .15s}
@@ -443,7 +439,7 @@ body.focus .box::after{opacity:.55}
 @media(max-width:600px){.pvlink{display:none}}
 .ct-foot{margin:10px 6px 0;font-size:12px;line-height:1.4;text-align:center;color:var(--sub)}
 /* navigateurs récents : couleurs claires et sombres automatiques (les anciens gardent les couleurs claires ci-dessus) */
-@supports (color:light-dark(#000,#fff)){.widget{--sub:light-dark(#5A5F73,#B4B7CC);--ev:light-dark(rgba(36,51,255,.09),rgba(141,150,255,.18));--hz:light-dark(rgba(36,51,255,.085),rgba(141,150,255,.12));--ac:light-dark(#2433FF,#8D96FF)}:root{--app:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--line:light-dark(#d8d8de,#38383a);--txt:light-dark(#111,#f5f5f7);--sub:light-dark(#6c6c72,#98989f)}}
+@supports (color:light-dark(#000,#fff)){:root{--app:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--line:light-dark(#d8d8de,#38383a);--txt:light-dark(#111,#f5f5f7);--sub:light-dark(#6c6c72,#98989f)}}
 
 /* landing : mêmes boutons que la barre du mode focus, à largeur égale (l'icône prend la place du rembourrage au survol, la largeur ne bouge pas) */
 .side .cta .btn{min-height:50px;padding:0 32px;font-size:16px;border-radius:999px;box-shadow:0 8px 24px -14px rgba(40,55,100,.35);transition:padding .35s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s}
@@ -590,14 +586,9 @@ body.focus .bgsym{opacity:1;transform:none;transition:opacity 1.2s ease .3s,tran
   </section>
 
   <section id="home" class="pre" inert aria-label="Écran d'accueil">
-   <div class="widget" role="group" aria-label="Calendrier">
-    <button class="cal-d" data-open="contact"><small id="wDay">samedi</small><b id="wNum">2</b><img id="wMe" alt="" width="42" height="42"></button>
-    <div class="cal-e">
-     <button class="ev" data-open="contact"><b>Loris Boisnier est disponible</b><span>Marketing digital &amp; communication</span></button>
-     <a class="ev go" id="wCal" target="_blank" rel="noopener"><b>Notre échange de 15&nbsp;min</b><span>Choisissez votre créneau</span></a>
-     <button class="ev wait" data-open="contact"><b>Premier jour chez vous&nbsp;?</b><span id="wMon">lundi, 9:00</span></button>
-    </div>
-   </div>
+   <div class="wbox"><a class="widget" id="wCal" target="_blank" rel="noopener" aria-label="On fait équipe dès lundi ? Parlons-en : réserver un échange de 15 min avec Loris Boisnier">
+    <span class="w-t">On fait équipe dès</span><span class="w-go">Parlons-en<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5h7.5V11M12.2 3.8 3.5 12.5"/></svg></span><span class="w-big">lundi&#8201;?</span>
+   </a></div>
    <div class="grid" id="grid"></div>
    <div class="pg"></div>
    <div class="dock" id="dock"></div>
@@ -726,10 +717,6 @@ const tick = () => {
   const d = new Date(), t = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
   $("#sTime").textContent = t; $("#lTime").textContent = t;
   $("#lDate").textContent = d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
-  /* widget Calendrier : aujourd'hui, puis le prochain lundi */
-  const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + ((8 - d.getDay()) % 7 || 7));
-  $("#wDay").textContent = d.toLocaleDateString("fr-FR", { weekday: "long" }); $("#wNum").textContent = d.getDate();
-  $("#wMon").textContent = m.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + ", 9:00";
 };
 tick(); setInterval(tick, 15000);
 
@@ -885,7 +872,7 @@ V.site = id => { const f = SITES.find(x => x.id === id); return {
   <div class="chips2">${f.x.map(c => `<span>${c}</span>`).join("")}</div>
   <a class="btn pri go" href="${f.url}" target="_blank" rel="noopener">Voir le site en ligne</a></article>`
 }; };
-const ME = "img/loris.webp?v=202612232219"; $("#sideMe").src = ME; $("#wMe").src = ME; 
+const ME = "img/loris.webp?v=202612232219"; $("#sideMe").src = ME; 
 const PHC = {"buddha": "#5d90a1", "peak": "#457cb9", "malaysia": "#629dd9", "shibuya": "#9e6960", "seoul": "#5075ae", "fuji": "#5055ae", "marathon": "#976599"};
 const GLOW = { lock: "#2433FF", home: "#2433FF", messages: "#79d495", thread: "#79d495", safari: "#5b5ee0", photos: "#e3a065", wallet: "#f0a040", files: "#6aa6ff", contact: "#a4aec4", cv: "#e6eaf4" };
 const setGlow = c => { const g = document.getElementById("glow"); if (g && c) g.style.backgroundColor = c; };
